@@ -1,4 +1,4 @@
-package net.goatmorreti.cataclysm_dawn_compat.abilities.maledictus;
+package net.goatmorreti.cataclysm_dawn_compat.abilities.phantom_prisoner;
 
 import com.github.L_Ender.cataclysm.entity.effect.ScreenShake_Entity;
 import com.github.L_Ender.cataclysm.entity.projectile.Axe_Blade_Entity;

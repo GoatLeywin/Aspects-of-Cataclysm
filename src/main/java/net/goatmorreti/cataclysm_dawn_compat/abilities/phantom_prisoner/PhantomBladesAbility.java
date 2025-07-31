@@ -1,4 +1,4 @@
-package net.goatmorreti.cataclysm_dawn_compat.abilities.maledictus;
+package net.goatmorreti.cataclysm_dawn_compat.abilities.phantom_prisoner;
 
 import com.github.L_Ender.cataclysm.config.CMConfig;
 import com.github.L_Ender.cataclysm.entity.projectile.Phantom_Halberd_Entity;
@@ -10,10 +10,8 @@ import net.minecraft.core.Direction.Axis;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class PhantomBladesAbility extends AbstractAspectAbility {
