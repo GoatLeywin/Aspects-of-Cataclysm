@@ -1,4 +1,4 @@
-package net.goatmorreti.cataclysm_dawn_compat.aspects.phantom_prisoner;
+package net.goatmorreti.aspect_cataclysm.aspects.phantom_prisoner;
 
 import net.goatmorreti.shadow_slave.aspects.AbstractAspectRank;
 import net.goatmorreti.shadow_slave.registry.AttributeRegistry;
@@ -6,22 +6,21 @@ import net.minecraft.world.entity.player.Player;
 
 import java.util.List;
 
-public class PhantomPrisonerSleeper extends AbstractAspectRank {
-    public PhantomPrisonerSleeper() {
+public class PhantomPrisonerAwakened extends AbstractAspectRank {
+    public PhantomPrisonerAwakened() {
         super(
                 "Phantom Prisoner", // Aspect Name
                 AspectRank.DIVINE, // Aspect Rank
-                SoulRank.Sleeper, // Soul Rank
+                SoulRank.Awakened, // Soul Rank
                 "[Ice Cold]", // Flaw Name
                 "[Son of Snow]", //Innate Ability Name
                 List.of(AttributeRegistry.MARK_OF_DIVINITY), // Attributes
-                100.0, // Max Soul Essence
-                1.0, // Soul Regen
-                "phantom_prisoner:sleeper", // Aspect Rank ID
+                250.0, // Max Soul Essence
+                2.0, // Soul Regen
+                "phantom_prisoner:awakened", // Aspect Rank ID
                 List.of(
-                        new AbilityRequirement("phantom_blades", 0.0),
-                        new AbilityRequirement("soul_wave", 0.0)
-                ) // Abilities with unlock conditions
+                        "phantom_form"
+                ) // Abilities
         );
     }
 

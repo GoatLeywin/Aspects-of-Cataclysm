@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.goatmorreti.aspect_cataclysm.mixins",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "aspect_cataclysm.refmap.json",
+  "mixins": [
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

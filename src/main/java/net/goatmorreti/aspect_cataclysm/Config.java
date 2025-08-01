@@ -1,4 +1,4 @@
-package net.goatmorreti.cataclysm_dawn_compat;
+package net.goatmorreti.aspect_cataclysm;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
