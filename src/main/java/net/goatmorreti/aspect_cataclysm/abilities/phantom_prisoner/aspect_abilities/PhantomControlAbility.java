@@ -16,6 +16,7 @@ public class PhantomControlAbility extends AbstractAspectAbility {
                 60,
                 1,
                 List.of(
+                        new TechniqueRequirement("phantom_barrage", "phantom_control", 20, null),
                         new TechniqueRequirement("soul_wave", "phantom_control", 50, null),
                         new TechniqueRequirement("phantom_blades", "phantom_control", 100, null)
                 )
@@ -37,6 +38,7 @@ public class PhantomControlAbility extends AbstractAspectAbility {
         if (canActivate(user) && hasEnoughSoulEssence(user) && !isOnCooldown(user)) {
             activate(user);
             doCooldown(user);
+            drainSoulEssence(user);
         }
     }
 

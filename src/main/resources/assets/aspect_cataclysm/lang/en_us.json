@@ -1,3 +1,10 @@
 {
-  "ability.phantasm_control.desc": "DANNY PHANTOM"
+  "ability.phantom_coat.desc": "Imbue your body with souls, making your blows deal soul damage",
+  "ability.phantom_control.desc": "Harness phantom energy to summon spectral constructs and dominate the battlefield.",
+  "ability.phantom_form.desc": "Transform into a phantom state, allowing you to phase through obstacles.",
+  "ability.soul_king.desc": "Transform into Maledictus, the King of Souls.",
+  "ability.phantom_barrage.desc": "Launch a volley of phantom arrows that increase in number based on your soul rank.",
+  "ability.phantom_blades.desc": "Summon a circle of spinning phantom halberds rising from the ground, striking enemies around you. At higher ranks, the radius and damage increases.",
+  "ability.soul_wave.desc": "Unleash multiple waves of spirit energy to strike enemies in front of you. At higher ranks, waves also fire backward.",
+  "screen.shadow_slave.aspect_description.phantom_prisoner": "[You are the final phantom of a sealed calamity. Long ago, Maledictus scorched the world with frost and fury, imprisoning many in spectral chains. When he was locked away in the Frosted Prison, you — his last echo — were abandoned. Not his heir, but what remains when a tyrant is caged. Divine yet hollow, you drift between realms—cold, unseen, and forgotten.]"
 }

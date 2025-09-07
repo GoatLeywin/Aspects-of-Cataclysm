@@ -44,6 +44,7 @@ public class AspectCataclysm {
     private void commonSetup(final FMLCommonSetupEvent event) {
         AspectCataclysmRegistry.registerAspects();
         AspectCataclysmRegistry.registerAbilties();
+        AspectCataclysmRegistry.registerBonuses();
     }
 
     public static class ClientSetup {

@@ -1,6 +1,7 @@
 package net.goatmorreti.aspect_cataclysm.effects;
 
 import net.goatmorreti.shadow_slave.helpers.BonusHelper;
+import net.goatmorreti.shadow_slave.registry.BonusRegistry;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
@@ -17,6 +18,6 @@ public class SoulInfusedEffect extends MobEffect {
 
     @Override
     public void applyEffectTick(LivingEntity entity, int amplifier) {
-        BonusHelper.addPlayerDamageBonus(entity, BonusHelper.BLEED_BONUS, ((float) (amplifier + 1) / 10));
+        BonusHelper.addPlayerDamageBonus(entity, BonusRegistry.SOUL_BONUS, ((float) (amplifier + 1) / 10));
     }
 }
