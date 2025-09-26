@@ -22,7 +22,7 @@ public class DrownedHeraldSleeper extends AbstractAspectRank {
                 1.0, // Soul Regen
                 "drowned_herald:sleeper", // Aspect Rank ID
                 List.of(
-                        "tidal_tentacle"
+                        "call_the_deep"
                 ) // Abilities
         );
     }

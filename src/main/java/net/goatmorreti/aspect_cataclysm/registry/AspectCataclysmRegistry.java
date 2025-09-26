@@ -1,6 +1,7 @@
 package net.goatmorreti.aspect_cataclysm.registry;
 
 import com.github.L_Ender.cataclysm.util.CMDamageTypes;
+import net.goatmorreti.aspect_cataclysm.abilities.drowned_herald.aspect_abilities.CallTheDeepAbility;
 import net.goatmorreti.aspect_cataclysm.abilities.drowned_herald.aspect_abilities.TidalTentacleAbility;
 import net.goatmorreti.aspect_cataclysm.abilities.phantom_prisoner.aspect_abilities.PhantomCoatAbility;
 import net.goatmorreti.aspect_cataclysm.abilities.phantom_prisoner.aspect_abilities.PhantomControlAbility;
@@ -58,6 +59,7 @@ public class AspectCataclysmRegistry {
         AbilityRegistry.register("soul_king", SoulKingAbility::new);
 
         AbilityRegistry.register("tidal_tentacle", TidalTentacleAbility::new);
+        AbilityRegistry.register("call_the_deep", CallTheDeepAbility::new);
     }
 
     public static void registerBonuses() {
