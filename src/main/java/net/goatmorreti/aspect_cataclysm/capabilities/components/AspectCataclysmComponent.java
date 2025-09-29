@@ -3,7 +3,6 @@ package net.goatmorreti.aspect_cataclysm.capabilities.components;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.common.capabilities.AutoRegisterCapability;
 
 import java.util.ArrayList;
@@ -12,28 +11,63 @@ import java.util.UUID;
 
 @AutoRegisterCapability
 public class AspectCataclysmComponent {
-    private List<UUID> summonedEntities = new ArrayList<>();
 
-    public void addSummon(UUID entityID) {
-        if (!summonedEntities.contains(entityID)) {
-            summonedEntities.add(entityID);
+    public static class SummonPair {
+        private final UUID summon;
+        private final UUID controller;
+
+        public SummonPair(UUID summon, UUID controller) {
+            this.summon = summon;
+            this.controller = controller;
+        }
+
+        public UUID getSummon() {
+            return summon;
+        }
+
+        public UUID getController() {
+            return controller;
         }
     }
 
-    public void removeSummon(UUID entityID) {
-        summonedEntities.remove(entityID);
+    private final List<SummonPair> summonedEntities = new ArrayList<>();
+
+    // === Pair Management ===
+    public void addSummon(UUID summonID, UUID controllerID) {
+        summonedEntities.add(new SummonPair(summonID, controllerID));
     }
 
-    public boolean hasSummon(UUID entityID) {
-        return summonedEntities.contains(entityID);
+    public void removeSummon(UUID summonID) {
+        summonedEntities.removeIf(pair -> pair.getSummon().equals(summonID));
     }
 
-    public List<UUID> getSummons() {
-        return new ArrayList<>(summonedEntities);
+    public boolean hasSummon(UUID summonID) {
+        return summonedEntities.stream().anyMatch(pair -> pair.getSummon().equals(summonID));
     }
+
+    public List<SummonPair> getSummons() {
+        return summonedEntities;
+    }
+
 
     public void clearSummons() {
         summonedEntities.clear();
+    }
+
+    public UUID getControllerOf(UUID summonID) {
+        return summonedEntities.stream()
+                .filter(pair -> pair.getSummon().equals(summonID))
+                .map(SummonPair::getController)
+                .findFirst()
+                .orElse(null);
+    }
+
+    public UUID getSummonOf(UUID controllerID) {
+        return summonedEntities.stream()
+                .filter(pair -> pair.getController().equals(controllerID))
+                .map(SummonPair::getSummon)
+                .findFirst()
+                .orElse(null);
     }
 
     // === NBT Handling ===
@@ -49,23 +83,31 @@ public class AspectCataclysmComponent {
 
     public CompoundTag writeToNBT() {
         CompoundTag tag = new CompoundTag();
-
         ListTag summonList = new ListTag();
-        for (UUID uuid : summonedEntities) {
-            summonList.add(StringTag.valueOf(uuid.toString()));
-        }
-        tag.put("summonedEntities", summonList);
 
+        for (SummonPair pair : summonedEntities) {
+            CompoundTag entry = new CompoundTag();
+            entry.putString("summon", pair.getSummon().toString());
+            entry.putString("controller", pair.getController().toString());
+            summonList.add(entry);
+        }
+
+        tag.put("summonedEntities", summonList);
         return tag;
     }
 
     public void readFromNBT(CompoundTag tag) {
         summonedEntities.clear();
-        if (tag.contains("summonedEntities", 9)) {
-            ListTag summonList = tag.getList("summonedEntities", 8);
+
+        if (tag.contains("summonedEntities", 9)) { // 9 = ListTag
+            ListTag summonList = tag.getList("summonedEntities", 10); // 10 = CompoundTag
             for (int i = 0; i < summonList.size(); i++) {
+                CompoundTag entry = summonList.getCompound(i);
+
                 try {
-                    summonedEntities.add(UUID.fromString(summonList.getString(i)));
+                    UUID summon = UUID.fromString(entry.getString("summon"));
+                    UUID controller = UUID.fromString(entry.getString("controller"));
+                    summonedEntities.add(new SummonPair(summon, controller));
                 } catch (Exception ignored) {}
             }
         }

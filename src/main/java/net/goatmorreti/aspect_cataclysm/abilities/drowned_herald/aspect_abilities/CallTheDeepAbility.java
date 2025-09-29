@@ -1,19 +1,24 @@
 package net.goatmorreti.aspect_cataclysm.abilities.drowned_herald.aspect_abilities;
 
 import com.github.L_Ender.cataclysm.init.ModEntities;
+import com.github.L_Ender.cataclysm.init.ModItems;
+import net.goatmorreti.aspect_cataclysm.capabilities.providers.AspectCataclysmComponentProvider;
 import net.goatmorreti.shadow_slave.abilities.aspect_abilities.AbstractAspectAbility;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.animal.Wolf;
+import net.minecraft.world.entity.player.Player;
 
 import java.util.List;
 
 public class CallTheDeepAbility extends AbstractAspectAbility {
     private static final List<EntityType<? extends Mob>> POSSIBLE_SUMMONS = List.of(
             ModEntities.DEEPLING.get(),
-            ModEntities.DEEPLING_ANGLER.get(),
             ModEntities.DEEPLING_BRUTE.get(),
             ModEntities.DEEPLING_PRIEST.get(),
             ModEntities.DEEPLING_WARLOCK.get()
@@ -22,9 +27,9 @@ public class CallTheDeepAbility extends AbstractAspectAbility {
     public CallTheDeepAbility() {
         super(
                 "call_the_deep",
-                50,  // soul essence cost
-                60,  // cooldown
-                1,   // minimum rank
+                50,
+                60,
+                1,
                 List.of()
         );
     }
@@ -39,50 +44,46 @@ public class CallTheDeepAbility extends AbstractAspectAbility {
         if (!(user.level() instanceof ServerLevel serverLevel)) return;
 
         RandomSource random = serverLevel.getRandom();
-
-        // Spawn between 1 and 3 helpers
         int count = 3 + random.nextInt(3);
 
         for (int i = 0; i < count; i++) {
-            // Pick a random entity type
             EntityType<? extends Mob> summonType = POSSIBLE_SUMMONS.get(random.nextInt(POSSIBLE_SUMMONS.size()));
-
             Mob summoned = summonType.create(serverLevel);
             if (summoned == null) continue;
 
-            // Spawn near the player
             double offsetX = (random.nextDouble() - 0.5) * 4.0;
             double offsetZ = (random.nextDouble() - 0.5) * 4.0;
-            summoned.moveTo(
-                    user.getX() + offsetX,
-                    user.getY(),
-                    user.getZ() + offsetZ,
-                    user.getYRot(),
-                    0.0F
-            );
+            summoned.moveTo(user.getX() + offsetX, user.getY(), user.getZ() + offsetZ, user.getYRot(), 0.0F);
 
-            // === FRIENDLY BEHAVIOR ===
-            // 1. Follow summoner
-            summoned.goalSelector.addGoal(1, new net.minecraft.world.entity.ai.goal.FollowOwnerGoal(
-                    (net.minecraft.world.entity.TamableAnimal) summoned, // only works if summon is Tamable
-                    1.2D,
-                    6.0F,
-                    2.0F,
-                    false
-            ));
+            if (summoned.getType() == ModEntities.DEEPLING.get()) {
+                summoned.setItemInHand(InteractionHand.MAIN_HAND, ModItems.CORAL_SPEAR.get().getDefaultInstance());
+            } else if (summoned.getType() == ModEntities.DEEPLING_BRUTE.get()) {
+                summoned.setItemInHand(InteractionHand.MAIN_HAND, ModItems.CORAL_BARDICHE.get().getDefaultInstance());
+            } else if (summoned.getType() == ModEntities.DEEPLING_PRIEST.get() || summoned.getType() == ModEntities.DEEPLING_WARLOCK.get()) {
+                summoned.setItemInHand(InteractionHand.MAIN_HAND, ModItems.ATHAME.get().getDefaultInstance());
+            }
 
-            // 2. Attack enemies that hurt the summoner
-            summoned.targetSelector.addGoal(2, new net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal(summoned));
+            // === Spawn Wolf Rider ===
+            Wolf wolf = EntityType.WOLF.create(serverLevel);
+            if (wolf != null) {
+                wolf.moveTo(summoned.getX(), summoned.getY(), summoned.getZ(), summoned.getYRot(), 0.0F);
 
-            // 3. Attack what the summoner attacks
-            summoned.targetSelector.addGoal(3, new net.minecraft.world.entity.ai.goal.target.OwnerHurtTargetGoal(
-                    (net.minecraft.world.entity.TamableAnimal) summoned
-            ));
-            summoned.targetSelector.addGoal(4, new net.minecraft.world.entity.ai.goal.target.OwnerHurtByTargetGoal(
-                    (net.minecraft.world.entity.TamableAnimal) summoned
-            ));
+                if (user instanceof Player player) {
+                    wolf.tame(player);
+                    wolf.setOwnerUUID(player.getUUID());
+                }
 
+                serverLevel.addFreshEntity(wolf);
+                wolf.startRiding(summoned, true);
+                wolf.setInvulnerable(true);
+            }
             serverLevel.addFreshEntity(summoned);
+
+            if (user instanceof Player player) {
+                player.getCapability(AspectCataclysmComponentProvider.ASPECT_CATACLYSM).ifPresent(cap -> {
+                    cap.addSummon(summoned.getUUID(), wolf.getUUID());
+                });
+            }
         }
     }
 

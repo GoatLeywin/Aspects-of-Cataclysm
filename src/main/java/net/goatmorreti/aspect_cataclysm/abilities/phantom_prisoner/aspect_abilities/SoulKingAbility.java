@@ -9,7 +9,7 @@ import net.goatmorreti.shadow_slave.enchantments.AbstractEnchantment;
 import net.goatmorreti.shadow_slave.handlers.TransformationHandler;
 import net.goatmorreti.shadow_slave.helpers.EnchantmentHelper;
 import net.goatmorreti.shadow_slave.helpers.TaskSchedulerHelper;
-import net.goatmorreti.shadow_slave.network.ShadowSlaveModNetwork;
+import net.goatmorreti.shadow_slave.network.DawnNetwork;
 import net.goatmorreti.shadow_slave.network.packets.S2C.S2CSyncSorceryPacket;
 import net.goatmorreti.shadow_slave.registry.EnchantmentRegistry;
 import net.minecraft.resources.ResourceLocation;

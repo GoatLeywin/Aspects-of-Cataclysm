@@ -8,8 +8,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.event.AttachCapabilitiesEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-
-import static net.goatmorreti.shadow_slave.ShadowSlave.MODID;
+;import static net.goatmorreti.aspect_cataclysm.AspectCataclysm.MODID;
 
 @Mod.EventBusSubscriber(modid = MODID)
 public class CapabilityHandler {
