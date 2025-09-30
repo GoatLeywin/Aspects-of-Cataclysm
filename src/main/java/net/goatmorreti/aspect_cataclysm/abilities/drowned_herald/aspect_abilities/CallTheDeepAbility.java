@@ -8,6 +8,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -76,6 +77,9 @@ public class CallTheDeepAbility extends AbstractAspectAbility {
                 serverLevel.addFreshEntity(wolf);
                 wolf.startRiding(summoned, true);
                 wolf.setInvulnerable(true);
+                wolf.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, Integer.MAX_VALUE, 0, false, false));
+                wolf.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, Integer.MAX_VALUE, 0, false, false));
+                wolf.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, Integer.MAX_VALUE, 0, false, false));
             }
             serverLevel.addFreshEntity(summoned);
 

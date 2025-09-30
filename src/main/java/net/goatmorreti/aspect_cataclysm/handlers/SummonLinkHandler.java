@@ -1,4 +1,4 @@
-package net.goatmorreti.aspect_cataclysm.procedures;
+package net.goatmorreti.aspect_cataclysm.handlers;
 
 import net.goatmorreti.aspect_cataclysm.capabilities.components.AspectCataclysmComponent;
 import net.goatmorreti.aspect_cataclysm.capabilities.providers.AspectCataclysmComponentProvider;
@@ -54,13 +54,13 @@ public class SummonLinkHandler {
                 } else if (summonDead && controllerDead) {
                     iterator.remove();
                 } else {
-                    syncSummonTarget(summonEntity, controllerEntity);
+                    doSummonLogic(summonEntity, controllerEntity);
                 }
             }
         });
     }
 
-    private static void syncSummonTarget(Entity summonEntity, Entity controllerEntity) {
+    private static void doSummonLogic(Entity summonEntity, Entity controllerEntity) {
         if (!(summonEntity instanceof Mob summonMob)) return;
         if (!(controllerEntity instanceof Mob controllerLiving)) return;
 
