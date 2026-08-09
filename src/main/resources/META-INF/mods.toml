@@ -71,8 +71,8 @@ ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies."${mod_id}"]]
-modId = "shadow_slave"
+modId = "dots"
 mandatory = true
-versionRange = "[1.0.0,)"
+versionRange = "[0.2.0-alpha,)"
 ordering = "AFTER"
 side = "BOTH"

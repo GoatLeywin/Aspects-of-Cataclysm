@@ -6,8 +6,10 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import net.goatmorreti.aspect_cataclysm.client.PhantomFormLayer;
 import net.goatmorreti.aspect_cataclysm.client.SoulInfusedLayer;
+import net.goatmorreti.aspect_cataclysm.transformation.MaledictusTransformationAnimations;
 import net.goatmorreti.aspect_cataclysm.registry.AspectCataclysmRegistry;
 import net.goatmorreti.aspect_cataclysm.registry.ModEffects;
+import net.goatmorreti.shadow_slave.api.AddonRegistrationEvent;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
@@ -18,7 +20,6 @@ import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
 import java.io.*;
@@ -33,23 +34,35 @@ public class AspectCataclysm {
     public AspectCataclysm() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 
-        modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(ClientSetup::onClientSetup);
 
         ModEffects.register(modEventBus);
 
-        MinecraftForge.EVENT_BUS.register(this);  // only if needed for other events
+        MinecraftForge.EVENT_BUS.register(this);
+        MinecraftForge.EVENT_BUS.addListener(this::onAddonRegistration);
     }
 
-    private void commonSetup(final FMLCommonSetupEvent event) {
+    /**
+     * Registered here (constructor) rather than a FMLCommonSetupEvent handler, and firing on
+     * Shadow-Slave's AddonRegistrationEvent rather than our own lifecycle events, per that event's
+     * javadoc: every mod's constructor completes before any mod's FMLCommonSetupEvent fires, so
+     * this listener is guaranteed to already be registered by the time Shadow-Slave posts the
+     * event from the end of its own commonSetup - regardless of mod load order.
+     */
+    private void onAddonRegistration(final AddonRegistrationEvent event) {
         AspectCataclysmRegistry.registerAspects();
         AspectCataclysmRegistry.registerAbilties();
         AspectCataclysmRegistry.registerBonuses();
+        AspectCataclysmRegistry.registerTransformationAbilities();
+        AspectCataclysmRegistry.registerAttributes();
+        AspectCataclysmRegistry.registerEnchantments();
+        AspectCataclysmRegistry.registerMemoryArmorSets();
     }
 
     public static class ClientSetup {
         public static void onClientSetup(FMLClientSetupEvent event) {
             FMLJavaModLoadingContext.get().getModEventBus().addListener(ClientSetup::onAddLayers);
+            MaledictusTransformationAnimations.register();
         }
 
         public static void onAddLayers(EntityRenderersEvent.AddLayers event) {

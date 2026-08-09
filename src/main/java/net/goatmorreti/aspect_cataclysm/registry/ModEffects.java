@@ -1,14 +1,14 @@
 package net.goatmorreti.aspect_cataclysm.registry;
 
 import net.goatmorreti.aspect_cataclysm.AspectCataclysm;
-import net.goatmorreti.aspect_cataclysm.effects.SoulInfusedEffect;
 import net.goatmorreti.aspect_cataclysm.effects.PhantomFormEffect;
+import net.goatmorreti.aspect_cataclysm.effects.SoulInfusedEffect;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.RegistryObject;
 import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
 
 public class ModEffects {
     public static final DeferredRegister<MobEffect> EFFECTS =

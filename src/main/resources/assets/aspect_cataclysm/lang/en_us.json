@@ -1,10 +1,270 @@
 {
-  "ability.phantom_coat.desc": "Imbue your body with souls, making your blows deal soul damage",
-  "ability.phantom_control.desc": "Harness phantom energy to summon spectral constructs and dominate the battlefield.",
-  "ability.phantom_form.desc": "Transform into a phantom state, allowing you to phase through obstacles.",
-  "ability.soul_king.desc": "Transform into Maledictus, the King of Souls.",
-  "ability.phantom_barrage.desc": "Launch a volley of phantom arrows that increase in number based on your soul rank.",
-  "ability.phantom_blades.desc": "Summon a circle of spinning phantom halberds rising from the ground, striking enemies around you. At higher ranks, the radius and damage increases.",
-  "ability.soul_wave.desc": "Unleash multiple waves of spirit energy to strike enemies in front of you. At higher ranks, waves also fire backward.",
-  "screen.shadow_slave.aspect_description.phantom_prisoner": "[You are the final phantom of a sealed calamity. Long ago, Maledictus scorched the world with frost and fury, imprisoning many in spectral chains. When he was locked away in the Frosted Prison, you — his last echo — were abandoned. Not his heir, but what remains when a tyrant is caged. Divine yet hollow, you drift between realms—cold, unseen, and forgotten.]"
+  "screen.dots.aspect_description.ice": "[You are the final phantom of a sealed calamity. Long ago, Maledictus scorched the world with frost and fury, imprisoning many in spectral chains. When he was locked away in the Frosted Prison, you — his last echo — were abandoned. Not his heir, but what remains when a tyrant is caged. Divine yet hollow, you drift between realms—cold, unseen, and forgotten.]",
+  "screen.dots.aspect_description.water": "[The deep remembers what the surface forgets. You were given as tribute to the drowned court long ago, and something down there answered - not to save you, but to claim you. Now the tide moves at your word, and things older than the ocean floor rise when you call. The curse is that you can never truly leave the water behind, no matter how far inland you wander.]",
+  "screen.dots.aspect_description.ember": "[Ignis burned the hardest fight in the world into your bones, and something of that fire never left. You don't merely resist flame anymore - you carry a coal of it, banked and waiting, ready to flare into something closer to the boss that scarred you than anything human.]",
+  "screen.dots.aspect_description.void": "[You stood before the Altar of Void and the Ender Guardian let you walk away changed. The world doesn't look quite solid anymore - you see the cracks between here and nowhere, and on a good day you can step through them.]",
+  "screen.dots.aspect_description.monstrosity": "[Cataclysm's own wiki calls the Netherite Monstrosity the weakest boss in the mod - but weakest still means built like a wall. Its bulk left an impression, netherite-hard and slow to fall, on whoever crossed its path and lived.]",
+  "screen.dots.aspect_description.remnant": "[Something ancient slept under the Cursed Pyramid long before you found it. It didn't want to be woken, and what it left in you when you disturbed it isn't quite a blessing - old bones, an old curse, and an endurance that shouldn't belong to the living.]",
+
+  "skill_node.phantom_coat.name": "Phantom Coat",
+  "skill_node.phantom_coat.lore": "A shroud of borrowed souls, worn like armor.",
+  "skill_mode.phantom_coat.name": "Phantom Coat",
+  "skill_mode.phantom_coat.desc": "Imbue your body with souls, making your blows deal soul damage.",
+
+  "skill_node.phantom_form.name": "Phantom Form",
+  "skill_node.phantom_form.lore": "Neither fully here nor fully gone.",
+  "skill_mode.phantom_form.name": "Phantom Form",
+  "skill_mode.phantom_form.desc": "Transform into a phantom state, allowing you to phase through obstacles.",
+
+  "skill_node.phantom_control.name": "Phantom Control",
+  "skill_node.phantom_control.lore": "Discipline over the phantom energy within, expressed three ways at once.",
+
+  "skill_mode.phantom_barrage.name": "Phantom Barrage",
+  "skill_mode.phantom_barrage.desc": "Launch a volley of phantom arrows that increase in number based on your soul rank.",
+
+  "skill_mode.soul_wave.name": "Soul Wave",
+  "skill_mode.soul_wave.desc": "Unleash multiple waves of spirit energy to strike enemies in front of you. At higher ranks, waves also fire backward.",
+
+  "skill_mode.phantom_blades.name": "Phantom Blades",
+  "skill_mode.phantom_blades.desc": "Summon a circle of spinning phantom halberds rising from the ground, striking enemies around you. At higher ranks, the radius and damage increases.",
+
+  "skill_node.soul_king.name": "Soul King",
+  "skill_node.soul_king.lore": "The last echo wears the tyrant's shape once more.",
+  "skill_mode.soul_king.name": "Soul King",
+  "skill_mode.soul_king.desc": "Take on the form of Maledictus himself, sustained by your soul essence for as long as it lasts.",
+
+  "skill_node.tidal_tentacle.name": "Tidal Tentacle",
+  "skill_node.tidal_tentacle.lore": "The deep reaches further than the eye can follow.",
+  "skill_mode.tidal_tentacle.name": "Tidal Tentacle",
+  "skill_mode.tidal_tentacle.desc": "Lash out with a tentacle of tidal force at the nearest hostile target in your line of sight.",
+
+  "skill_node.call_the_deep.name": "Call the Deep",
+  "skill_node.call_the_deep.lore": "Something down there always answers the call.",
+  "skill_mode.call_the_deep.name": "Call the Deep",
+  "skill_mode.call_the_deep.desc": "Summon a pack of deep-sea servants, riding tamed wolves, to fight at your side.",
+
+  "skill_node.infernal_barrage.name": "Infernal Barrage",
+  "skill_node.infernal_barrage.lore": "The same fire that scorched the world once.",
+  "skill_mode.infernal_barrage.name": "Infernal Barrage",
+  "skill_mode.infernal_barrage.desc": "Unleash a cone of Ignis's own flame in front of you, burning and igniting everything it touches.",
+
+  "skill_node.molten_wake.name": "Molten Wake",
+  "skill_node.molten_wake.lore": "The ground remembers what walked here.",
+  "skill_mode.molten_wake.name": "Molten Wake",
+  "skill_mode.molten_wake.desc": "Erupt in a pulse of molten force, igniting and knocking back everything nearby.",
+
+  "skill_node.void_beam.name": "Void Beam",
+  "skill_node.void_beam.lore": "The same light that guards the Altar of Void.",
+  "skill_mode.void_beam.name": "Void Beam",
+  "skill_mode.void_beam.desc": "Fire a lance of real laser light at the nearest hostile target in your line of sight.",
+
+  "skill_node.altar_step.name": "Altar Step",
+  "skill_node.altar_step.lore": "The world isn't as solid as it looks.",
+  "skill_mode.altar_step.name": "Altar Step",
+  "skill_mode.altar_step.desc": "Step through the space in front of you, blinking a short distance forward.",
+
+  "skill_node.monstrous_slam.name": "Monstrous Slam",
+  "skill_node.monstrous_slam.lore": "Built like a wall, hits like one too.",
+  "skill_mode.monstrous_slam.name": "Monstrous Slam",
+  "skill_mode.monstrous_slam.desc": "Slam the ground with monstrous bulk, damaging and knocking back everything nearby.",
+
+  "skill_node.infernal_surge.name": "Infernal Surge",
+  "skill_node.infernal_surge.lore": "The power cell doesn't idle for long.",
+  "skill_mode.infernal_surge.name": "Infernal Surge",
+  "skill_mode.infernal_surge.desc": "Overload yourself with borrowed heat, gaining bonus attack damage and fire resistance for a time.",
+
+  "skill_node.ancient_spear_throw.name": "Ancient Spear Throw",
+  "skill_node.ancient_spear_throw.lore": "A reach older than it looks.",
+  "skill_mode.ancient_spear_throw.name": "Ancient Spear Throw",
+  "skill_mode.ancient_spear_throw.desc": "Strike the nearest hostile target in your line of sight with a penetrating blow that weakens them.",
+
+  "skill_node.remnants_roar.name": "Remnant's Roar",
+  "skill_node.remnants_roar.lore": "Something this old doesn't need to raise its voice twice.",
+  "skill_mode.remnants_roar.name": "Remnant's Roar",
+  "skill_mode.remnants_roar.desc": "Let out a roar that weakens and slows every enemy nearby.",
+
+  "skill_node.frost_bite.name": "Frost Bite",
+  "skill_node.frost_bite.lore": "A cold that isn't just in the air anymore.",
+  "skill_mode.frost_bite.name": "Frost Bite",
+  "skill_mode.frost_bite.desc": "Harden your strikes with frost, gaining bonus attack damage for a time.",
+
+  "skill_node.glacial_ward.name": "Glacial Ward",
+  "skill_node.glacial_ward.lore": "Packed frost, thick enough to matter.",
+  "skill_mode.glacial_ward.name": "Glacial Ward",
+  "skill_mode.glacial_ward.desc": "Wrap yourself in a shell of packed frost that absorbs incoming damage.",
+
+  "skill_node.winters_grasp.name": "Winter's Grasp",
+  "skill_node.winters_grasp.lore": "The cold that sealed a calamity spreads outward.",
+  "skill_mode.winters_grasp.name": "Winter's Grasp",
+  "skill_mode.winters_grasp.desc": "Chill the ground around you, slowing every enemy nearby.",
+
+  "skill_node.hollow_stride.name": "Hollow Stride",
+  "skill_node.hollow_stride.lore": "Neither fully here nor fully gone, and quick about it.",
+  "skill_mode.hollow_stride.name": "Hollow Stride",
+  "skill_mode.hollow_stride.desc": "Slip half out of the world for a moment, moving faster and unseen.",
+
+  "skill_node.frozen_throne.name": "Frozen Throne",
+  "skill_node.frozen_throne.lore": "The frost that sealed Maledictus away, unleashed once more.",
+  "skill_mode.frozen_throne.name": "Frozen Throne",
+  "skill_mode.frozen_throne.desc": "Erupt in a burst of frost, damaging and heavily slowing everything nearby.",
+
+  "skill_node.coral_ward.name": "Coral Ward",
+  "skill_node.coral_ward.lore": "A tribute of coral-hardened faith.",
+  "skill_mode.coral_ward.name": "Coral Ward",
+  "skill_mode.coral_ward.desc": "Ward off the drowned court's own corruption for a time.",
+
+  "skill_node.riptide_pull.name": "Riptide Pull",
+  "skill_node.riptide_pull.lore": "A current that doesn't ask permission.",
+  "skill_mode.riptide_pull.name": "Riptide Pull",
+  "skill_mode.riptide_pull.desc": "Drag everything nearby toward you with a sudden current.",
+
+  "skill_node.abyssal_grasp.name": "Abyssal Grasp",
+  "skill_node.abyssal_grasp.lore": "The weight of the ocean floor, pressed down all at once.",
+  "skill_mode.abyssal_grasp.name": "Abyssal Grasp",
+  "skill_mode.abyssal_grasp.desc": "Crush everything nearby under the pressure of the deep, damaging and slowing them.",
+
+  "skill_node.leviathans_maw.name": "Leviathan's Maw",
+  "skill_node.leviathans_maw.lore": "Something the size of the Leviathan doesn't need a second bite.",
+  "skill_mode.leviathans_maw.name": "Leviathan's Maw",
+  "skill_mode.leviathans_maw.desc": "Strike the nearest hostile target in your line of sight with a single, heavy bite.",
+
+  "skill_node.ember_shield.name": "Ember Shield",
+  "skill_node.ember_shield.lore": "A brief shell of Ignis's own heat.",
+  "skill_mode.ember_shield.name": "Ember Shield",
+  "skill_mode.ember_shield.desc": "Ward off flame entirely for a short time.",
+
+  "skill_node.cinder_step.name": "Cinder Step",
+  "skill_node.cinder_step.lore": "A trail of embers left behind.",
+  "skill_mode.cinder_step.name": "Cinder Step",
+  "skill_mode.cinder_step.desc": "Dash a short distance forward, igniting everything in your path.",
+
+  "skill_node.scorching_grip.name": "Scorching Grip",
+  "skill_node.scorching_grip.lore": "Your hands stop needing a weapon to start a fight.",
+  "skill_mode.scorching_grip.name": "Scorching Grip",
+  "skill_mode.scorching_grip.desc": "Wreathe your hands in fire, gaining bonus attack damage and igniting nearby enemies.",
+
+  "skill_node.ashfall.name": "Ashfall",
+  "skill_node.ashfall.lore": "Cinders rain down where you mark the ground.",
+  "skill_mode.ashfall.name": "Ashfall",
+  "skill_mode.ashfall.desc": "Rain cinders on a patch of ground ahead of you, burning anything caught in it over time.",
+
+  "skill_node.heatwave.name": "Heatwave",
+  "skill_node.heatwave.lore": "A wall of heat that doesn't care what's in the way.",
+  "skill_mode.heatwave.name": "Heatwave",
+  "skill_mode.heatwave.desc": "Push a wave of heat outward in front of you, igniting and shoving back everything it touches.",
+
+  "skill_node.magma_burst.name": "Magma Burst",
+  "skill_node.magma_burst.lore": "Slower than Molten Wake, and heavier for it.",
+  "skill_mode.magma_burst.name": "Magma Burst",
+  "skill_mode.magma_burst.desc": "Erupt in a larger, heavier burst of molten heat, burning everything nearby.",
+
+  "skill_node.flare_dash.name": "Flare Dash",
+  "skill_node.flare_dash.lore": "Everything between here and there catches fire.",
+  "skill_mode.flare_dash.name": "Flare Dash",
+  "skill_mode.flare_dash.desc": "Dash forward in a blaze, scorching everything caught between where you were and where you land.",
+
+  "skill_node.cataclysmic_pyre.name": "Cataclysmic Pyre",
+  "skill_node.cataclysmic_pyre.lore": "The full weight of the hardest fire in the world.",
+  "skill_mode.cataclysmic_pyre.name": "Cataclysmic Pyre",
+  "skill_mode.cataclysmic_pyre.desc": "Bring down an enormous burst of flame, heavily damaging and igniting everything nearby.",
+
+  "skill_node.phoenix_ember.name": "Phoenix Ember",
+  "skill_node.phoenix_ember.lore": "A coal that never truly went out.",
+  "skill_mode.phoenix_ember.name": "Phoenix Ember",
+  "skill_mode.phoenix_ember.desc": "Flare back to life, mending your wounds and warding off fire for a time.",
+
+  "skill_node.infernos_wrath.name": "Inferno's Wrath",
+  "skill_node.infernos_wrath.lore": "A burn that keeps eating away long after it starts.",
+  "skill_mode.infernos_wrath.name": "Inferno's Wrath",
+  "skill_mode.infernos_wrath.desc": "Channel a burn that keeps damaging everything nearby for several seconds.",
+
+  "skill_node.void_ward.name": "Void Ward",
+  "skill_node.void_ward.lore": "The same light that guards the Altar of Void, turned inward.",
+  "skill_mode.void_ward.name": "Void Ward",
+  "skill_mode.void_ward.desc": "Ward off Cataclysm's own boss magic for a time.",
+
+  "skill_node.null_pulse.name": "Null Pulse",
+  "skill_node.null_pulse.lore": "A pulse of space that doesn't want anything nearby.",
+  "skill_mode.null_pulse.name": "Null Pulse",
+  "skill_mode.null_pulse.desc": "Shove everything nearby away from you with a pulse of null space.",
+
+  "skill_node.guardians_gaze.name": "Guardian's Gaze",
+  "skill_node.guardians_gaze.lore": "The Ender Guardian never really looks away from its prey.",
+  "skill_mode.guardians_gaze.name": "Guardian's Gaze",
+  "skill_mode.guardians_gaze.desc": "Mark the nearest hostile target in your line of sight, weakening and revealing them.",
+
+  "skill_node.fracture_step.name": "Fracture Step",
+  "skill_node.fracture_step.lore": "The world isn't as solid as it looks, briefly.",
+  "skill_mode.fracture_step.name": "Fracture Step",
+  "skill_mode.fracture_step.desc": "Blink a short distance through a fracture in the world, landing braced.",
+
+  "skill_node.cataclysmic_beam.name": "Cataclysmic Beam",
+  "skill_node.cataclysmic_beam.lore": "The Ender Guardian's full-power shot.",
+  "skill_mode.cataclysmic_beam.name": "Cataclysmic Beam",
+  "skill_mode.cataclysmic_beam.desc": "Fire a far stronger lance of laser light at the nearest hostile target in your line of sight.",
+
+  "skill_node.altars_judgment.name": "Altar's Judgment",
+  "skill_node.altars_judgment.lore": "Every beam the Ender Guardian would have fired, all at once.",
+  "skill_mode.altars_judgment.name": "Altar's Judgment",
+  "skill_mode.altars_judgment.desc": "Unleash a burst of laser light on everything nearby.",
+
+  "skill_node.voidwalkers_veil.name": "Voidwalker's Veil",
+  "skill_node.voidwalkers_veil.lore": "Half a step out of reality.",
+  "skill_mode.voidwalkers_veil.name": "Voidwalker's Veil",
+  "skill_mode.voidwalkers_veil.desc": "Step halfway out of reality, taking less damage and moving faster for a time.",
+
+  "skill_node.iron_bulwark.name": "Iron Bulwark",
+  "skill_node.iron_bulwark.lore": "Brace like the Monstrosity's own bulk.",
+  "skill_mode.iron_bulwark.name": "Iron Bulwark",
+  "skill_mode.iron_bulwark.desc": "Brace yourself, taking greatly reduced damage for a short time.",
+
+  "skill_node.heavy_footing.name": "Heavy Footing",
+  "skill_node.heavy_footing.lore": "Nothing is knocking you anywhere for a while.",
+  "skill_mode.heavy_footing.name": "Heavy Footing",
+  "skill_mode.heavy_footing.desc": "Plant your feet, gaining heavy knockback resistance for a time.",
+
+  "skill_node.molten_fists.name": "Molten Fists",
+  "skill_node.molten_fists.lore": "The lava power cell doesn't idle for long.",
+  "skill_mode.molten_fists.name": "Molten Fists",
+  "skill_mode.molten_fists.desc": "Overload your strikes with molten heat, gaining bonus attack damage and igniting nearby enemies.",
+
+  "skill_node.wrecking_charge.name": "Wrecking Charge",
+  "skill_node.wrecking_charge.lore": "A lumbering charge that doesn't stop for what's in the way.",
+  "skill_mode.wrecking_charge.name": "Wrecking Charge",
+  "skill_mode.wrecking_charge.desc": "Charge forward, damaging and knocking back everything in your path.",
+
+  "skill_node.bone_ward.name": "Bone Ward",
+  "skill_node.bone_ward.lore": "Old bones remember old wards.",
+  "skill_mode.bone_ward.name": "Bone Ward",
+  "skill_mode.bone_ward.desc": "Ward your soul against harm for a time.",
+
+  "skill_node.sandveil.name": "Sandveil",
+  "skill_node.sandveil.lore": "A swirl of sand, and then nothing.",
+  "skill_mode.sandveil.name": "Sandveil",
+  "skill_mode.sandveil.desc": "Vanish into a swirl of sand for a moment, moving faster and unseen.",
+
+  "skill_node.cursed_grasp.name": "Cursed Grasp",
+  "skill_node.cursed_grasp.lore": "The same curse that keeps the pyramid's guardians standing.",
+  "skill_mode.cursed_grasp.name": "Cursed Grasp",
+  "skill_mode.cursed_grasp.desc": "Curse the nearest hostile target in your line of sight, weakening them and their luck.",
+
+  "skill_node.tomb_reach.name": "Tomb Reach",
+  "skill_node.tomb_reach.lore": "A grip that reaches further than it should.",
+  "skill_mode.tomb_reach.name": "Tomb Reach",
+  "skill_mode.tomb_reach.desc": "Drag the nearest hostile target in your line of sight toward you.",
+
+  "skill_node.dust_step.name": "Dust Step",
+  "skill_node.dust_step.lore": "Crumble to dust, reform somewhere else.",
+  "skill_mode.dust_step.name": "Dust Step",
+  "skill_mode.dust_step.desc": "Crumble into dust and reform a short distance away, tearing through anything between.",
+
+  "skill_node.remnants_wrath.name": "Remnant's Wrath",
+  "skill_node.remnants_wrath.lore": "Something ancient and furious, all at once.",
+  "skill_mode.remnants_wrath.name": "Remnant's Wrath",
+  "skill_mode.remnants_wrath.desc": "Erupt with ancient fury, dealing heavy penetrating damage to everything nearby.",
+
+  "skill_node.eternal_guard.name": "Eternal Guard",
+  "skill_node.eternal_guard.lore": "Whatever it is, it doesn't die easy.",
+  "skill_mode.eternal_guard.name": "Eternal Guard",
+  "skill_mode.eternal_guard.desc": "Borrow a piece of the Ancient Remnant's own endurance, absorbing damage for a time."
 }

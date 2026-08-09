@@ -1,0 +1,24 @@
+{
+  "replace": false,
+  "values": [
+    "cataclysm:black_steel_sword",
+    "cataclysm:black_steel_axe",
+    "cataclysm:black_steel_pickaxe",
+    "cataclysm:gauntlet_of_bulwark",
+    "cataclysm:gauntlet_of_maelstrom",
+    "cataclysm:tidal_claws",
+    "cataclysm:ceraunus",
+    "cataclysm:astrape",
+    "cataclysm:khopesh",
+    "cataclysm:wrath_of_the_desert",
+    "cataclysm:necklace_of_the_desert",
+    "cataclysm:monstrous_helm",
+    "cataclysm:cursed_bow",
+    "cataclysm:cursium_chestplate",
+    "cataclysm:meat_shredder",
+    "cataclysm:infernal_forge",
+    "cataclysm:lava_power_cell",
+    "cataclysm:soul_render",
+    "cataclysm:abyssal_sacrifice"
+  ]
+}

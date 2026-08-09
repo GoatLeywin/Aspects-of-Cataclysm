@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "cataclysm:gauntlet_of_guard",
+    "cataclysm:ancient_spear",
+    "cataclysm:azure_sea_shield",
+    "cataclysm:sandstorm_in_a_bottle",
+    "cataclysm:monstrous_helm",
+    "cataclysm:black_steel_targe",
+    "cataclysm:crystallized_coral",
+    "cataclysm:athame"
+  ]
+}
