@@ -9,7 +9,11 @@ import net.goatmorreti.shadow_slave.skills.SkillBehavior;
 import net.goatmorreti.shadow_slave.skills.SkillMode;
 import net.goatmorreti.shadow_slave.skills.SkillNode;
 import net.goatmorreti.shadow_slave.skills.SkillNodeType;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -42,6 +46,9 @@ public final class PhantomCoatAbility {
         public void activate(LivingEntity user) {
             if (user.hasEffect(ModEffects.SOUL_INFUSED.get())) {
                 user.removeEffect(ModEffects.SOUL_INFUSED.get());
+                if (user.level() instanceof ServerLevel serverLevel) {
+                    serverLevel.playSound(null, user.blockPosition(), SoundEvents.SOUL_ESCAPE, SoundSource.PLAYERS, 1.0f, 1.0f);
+                }
                 return;
             }
 
@@ -55,6 +62,11 @@ public final class PhantomCoatAbility {
             }
 
             user.addEffect(new MobEffectInstance(ModEffects.SOUL_INFUSED.get(), 3600, amplifier));
+
+            if (user.level() instanceof ServerLevel serverLevel) {
+                serverLevel.playSound(null, user.blockPosition(), SoundEvents.WITHER_AMBIENT, SoundSource.PLAYERS, 1.0f, 1.2f);
+                serverLevel.sendParticles(ParticleTypes.SOUL, user.getX(), user.getY() + 1, user.getZ(), 20, 0.4, 0.6, 0.4, 0.02);
+            }
         }
     }
 }

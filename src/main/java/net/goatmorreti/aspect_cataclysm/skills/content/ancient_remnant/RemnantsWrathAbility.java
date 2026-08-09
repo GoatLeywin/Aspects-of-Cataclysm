@@ -9,6 +9,8 @@ import net.goatmorreti.shadow_slave.skills.SkillNodeType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
@@ -52,7 +54,9 @@ public final class RemnantsWrathAbility {
                 target.hurt(penetrate, DAMAGE);
             }
 
+            serverLevel.playSound(null, user.blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 1.3f, 0.7f);
             serverLevel.sendParticles(ParticleTypes.SCULK_SOUL, user.getX(), user.getY() + 1, user.getZ(), 60, RADIUS / 2, 0.6, RADIUS / 2, 0.08);
+            serverLevel.sendParticles(ParticleTypes.LARGE_SMOKE, user.getX(), user.getY() + 0.2, user.getZ(), 30, RADIUS / 2, 0.1, RADIUS / 2, 0.02);
         }
     }
 }

@@ -8,6 +8,8 @@ import net.goatmorreti.shadow_slave.skills.SkillNodeType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -45,6 +47,7 @@ public final class PhoenixEmberAbility {
             user.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 200, 1));
             user.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 200, 0));
 
+            serverLevel.playSound(null, user.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1.0f, 1.1f);
             serverLevel.sendParticles(ParticleTypes.FLAME, user.getX(), user.getY() + 1, user.getZ(), 40, 0.5, 0.8, 0.5, 0.05);
             serverLevel.sendParticles(ParticleTypes.END_ROD, user.getX(), user.getY() + 1, user.getZ(), 10, 0.3, 0.5, 0.3, 0.02);
         }

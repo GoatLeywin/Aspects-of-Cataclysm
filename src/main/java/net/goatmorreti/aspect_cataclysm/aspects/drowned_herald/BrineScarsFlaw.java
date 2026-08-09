@@ -12,11 +12,13 @@ public class BrineScarsFlaw extends FlawDefinition {
 
     @Override
     public String getDescription() {
-        return "Salt-cured skin that spent too long below the surface - flame finds it faster than it should.";
+        return "Salt-cured skin that spent too long below the surface - out of the water, the cure turns brittle and flame finds it fast.";
     }
 
     @Override
     public void tick(Player player) {
-        BonusHelper.addVulnerability(player, BonusRegistry.FIRE_VULNERABILITY, 0.5F);
+        if (player.level().isClientSide) return;
+
+        BonusHelper.addVulnerability(player, BonusRegistry.FIRE_VULNERABILITY, player.isInWaterOrRain() ? 0.5F : 1.0F);
     }
 }

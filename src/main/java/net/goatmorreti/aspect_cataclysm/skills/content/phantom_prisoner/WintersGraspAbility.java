@@ -8,6 +8,8 @@ import net.goatmorreti.shadow_slave.skills.SkillNodeType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -50,6 +52,7 @@ public final class WintersGraspAbility {
                 target.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 120, 1));
             }
 
+            serverLevel.playSound(null, user.blockPosition(), SoundEvents.PLAYER_HURT_FREEZE, SoundSource.PLAYERS, 1.0f, 0.8f);
             serverLevel.sendParticles(ParticleTypes.SNOWFLAKE, user.getX(), user.getY() + 0.5, user.getZ(), 60, RADIUS / 2, 0.5, RADIUS / 2, 0.05);
         }
     }

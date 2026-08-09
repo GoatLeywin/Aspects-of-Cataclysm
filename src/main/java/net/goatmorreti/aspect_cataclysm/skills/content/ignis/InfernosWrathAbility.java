@@ -10,6 +10,8 @@ import net.goatmorreti.shadow_slave.skills.SkillNodeType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
@@ -50,6 +52,8 @@ public final class InfernosWrathAbility {
 
             DamageSource fire = CMDamageTypes.causeFlameStrikeDamage(user, user);
 
+            serverLevel.playSound(null, user.blockPosition(), SoundEvents.BLAZE_AMBIENT, SoundSource.PLAYERS, 1.3f, 0.7f);
+
             for (int pulse = 1; pulse <= PULSES; pulse++) {
                 TaskSchedulerHelper.schedule(() -> {
                     if (!(user.level() instanceof ServerLevel level)) return;
@@ -58,6 +62,7 @@ public final class InfernosWrathAbility {
                         target.hurt(fire, DAMAGE_PER_TICK);
                         target.setSecondsOnFire(2);
                     }
+                    level.playSound(null, user.blockPosition(), SoundEvents.GENERIC_BURN, SoundSource.PLAYERS, 0.8f, 1.0f);
                     level.sendParticles(ParticleTypes.FLAME, user.getX(), user.getY() + 0.5, user.getZ(), 30, RADIUS / 2, 0.4, RADIUS / 2, 0.03);
                 }, pulse * TICK_INTERVAL);
             }

@@ -12,6 +12,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -54,6 +57,10 @@ public final class PhantomBladesTechnique {
 
             double initialRadius = 1.0 * radiusScale;
             float halberdDamage = (float) (CMConfig.PhantomHalberddamage * damageScale);
+
+            if (level instanceof ServerLevel serverLevel) {
+                serverLevel.playSound(null, user.blockPosition(), SoundEvents.EVOKER_CAST_SPELL, SoundSource.PLAYERS, 1.0f, 1.0f);
+            }
 
             strikeWindmillHalberd(level, user, 7, 5, initialRadius, 1.0, 0.2, 1, halberdDamage);
         }

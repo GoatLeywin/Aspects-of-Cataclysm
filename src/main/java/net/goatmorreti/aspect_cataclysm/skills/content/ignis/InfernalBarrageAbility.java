@@ -9,6 +9,8 @@ import net.goatmorreti.shadow_slave.skills.SkillNodeType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
@@ -53,6 +55,8 @@ public final class InfernalBarrageAbility {
             Vec3 look = user.getLookAngle();
             Vec3 origin = user.getEyePosition();
             DamageSource fire = CMDamageTypes.causeFlameStrikeDamage(user, user);
+
+            serverLevel.playSound(null, user.blockPosition(), SoundEvents.BLAZE_SHOOT, SoundSource.PLAYERS, 1.0f, 0.9f);
 
             AABB range = user.getBoundingBox().inflate(RANGE);
             for (LivingEntity target : serverLevel.getEntitiesOfClass(LivingEntity.class, range, e -> e != user && e.isAlive())) {

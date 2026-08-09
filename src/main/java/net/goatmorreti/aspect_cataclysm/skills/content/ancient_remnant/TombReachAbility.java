@@ -8,6 +8,8 @@ import net.goatmorreti.shadow_slave.skills.SkillNodeType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.Level;
@@ -52,6 +54,7 @@ public final class TombReachAbility {
             target.setDeltaMovement(target.getDeltaMovement().add(pull.x, 0.3, pull.z));
             target.hurtMarked = true;
 
+            serverLevel.playSound(null, user.blockPosition(), SoundEvents.HUSK_AMBIENT, SoundSource.PLAYERS, 1.0f, 0.8f);
             serverLevel.sendParticles(ParticleTypes.CRIT, target.getX(), target.getY(1.0), target.getZ(), 10, 0.2, 0.3, 0.2, 0.05);
         }
 

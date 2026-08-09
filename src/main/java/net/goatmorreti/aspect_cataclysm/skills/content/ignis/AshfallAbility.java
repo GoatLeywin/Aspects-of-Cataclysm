@@ -10,6 +10,8 @@ import net.goatmorreti.shadow_slave.skills.SkillNodeType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
@@ -52,6 +54,8 @@ public final class AshfallAbility {
             Vec3 center = user.position().add(user.getLookAngle().multiply(1, 0, 1).normalize().scale(6.0));
             DamageSource fire = CMDamageTypes.causeFlameStrikeDamage(user, user);
 
+            serverLevel.playSound(null, center.x, center.y, center.z, SoundEvents.BLAZE_SHOOT, SoundSource.PLAYERS, 1.0f, 0.8f);
+
             for (int wave = 0; wave < WAVES; wave++) {
                 TaskSchedulerHelper.schedule(() -> {
                     if (!(user.level() instanceof ServerLevel level)) return;
@@ -60,6 +64,7 @@ public final class AshfallAbility {
                         target.hurt(fire, DAMAGE_PER_TICK);
                         target.setSecondsOnFire(2);
                     }
+                    level.playSound(null, center.x, center.y, center.z, SoundEvents.GENERIC_BURN, SoundSource.PLAYERS, 0.8f, 1.0f);
                     level.sendParticles(ParticleTypes.LAVA, center.x, center.y + 3, center.z, 15, RADIUS / 2, 0.2, RADIUS / 2, 0.02);
                 }, wave * TICK_INTERVAL);
             }

@@ -9,6 +9,8 @@ import net.goatmorreti.shadow_slave.skills.SkillNodeType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
@@ -48,6 +50,8 @@ public final class WreckingChargeAbility {
             Vec3 start = user.position();
             Vec3 forward = user.getLookAngle().multiply(1, 0, 1).normalize();
             Vec3 destination = start.add(forward.scale(DISTANCE));
+
+            serverLevel.playSound(null, user.blockPosition(), SoundEvents.ZOMBIFIED_PIGLIN_ANGRY, SoundSource.PLAYERS, 1.0f, 0.7f);
 
             for (LivingEntity target : serverLevel.getEntitiesOfClass(LivingEntity.class,
                     user.getBoundingBox().expandTowards(destination.subtract(start)).inflate(1.0), e -> e != user && e.isAlive())) {

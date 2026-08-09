@@ -12,11 +12,14 @@ public class CreakingJointsFlaw extends FlawDefinition {
 
     @Override
     public String getDescription() {
-        return "All that netherite bulk doesn't land soft - falls hit harder than they should.";
+        return "All that netherite bulk doesn't land soft - falls hit harder than they should, worse still coming down from a sprinting leap.";
     }
 
     @Override
     public void tick(Player player) {
-        BonusHelper.addVulnerability(player, BonusRegistry.FALL_VULNERABILITY, 0.5F);
+        if (player.level().isClientSide) return;
+
+        boolean sprintJumping = player.isSprinting() && !player.onGround();
+        BonusHelper.addVulnerability(player, BonusRegistry.FALL_VULNERABILITY, sprintJumping ? 0.85F : 0.5F);
     }
 }

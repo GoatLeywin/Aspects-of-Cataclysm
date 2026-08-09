@@ -9,6 +9,8 @@ import net.goatmorreti.shadow_slave.skills.SkillNodeType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
@@ -52,7 +54,20 @@ public final class AltarsJudgmentAbility {
                 target.hurt(laser, DAMAGE);
             }
 
+            serverLevel.playSound(null, user.blockPosition(), SoundEvents.WARDEN_SONIC_BOOM, SoundSource.PLAYERS, 1.2f, 0.8f);
             serverLevel.sendParticles(ParticleTypes.END_ROD, user.getX(), user.getY() + 1, user.getZ(), 80, RADIUS / 2, 0.6, RADIUS / 2, 0.1);
+
+            // A ring of beams bursting outward, matching the "every beam at once" flavor.
+            double cx = user.getX();
+            double cy = user.getY() + 0.1;
+            double cz = user.getZ();
+            int points = (int) (RADIUS * 4);
+            for (int i = 0; i < points; i++) {
+                double angle = (Math.PI * 2 / points) * i;
+                double x = cx + Math.cos(angle) * RADIUS;
+                double z = cz + Math.sin(angle) * RADIUS;
+                serverLevel.sendParticles(ParticleTypes.REVERSE_PORTAL, x, cy, z, 1, 0, 0.05, 0, 0.02);
+            }
         }
     }
 }

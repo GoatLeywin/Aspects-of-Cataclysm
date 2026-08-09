@@ -8,6 +8,8 @@ import net.goatmorreti.shadow_slave.skills.SkillNodeType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -51,6 +53,7 @@ public final class NullPulseAbility {
                 target.hurtMarked = true;
             }
 
+            serverLevel.playSound(null, user.blockPosition(), SoundEvents.SHULKER_TELEPORT, SoundSource.PLAYERS, 1.0f, 1.3f);
             serverLevel.sendParticles(ParticleTypes.REVERSE_PORTAL, user.getX(), user.getY() + 0.5, user.getZ(), 40, RADIUS / 2, 0.4, RADIUS / 2, 0.05);
         }
     }

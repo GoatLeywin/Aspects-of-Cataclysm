@@ -8,6 +8,8 @@ import net.goatmorreti.shadow_slave.skills.SkillNodeType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -51,6 +53,7 @@ public final class GuardiansGazeAbility {
             target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 200, 0));
             target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 1));
 
+            serverLevel.playSound(null, target.blockPosition(), SoundEvents.ENDERMAN_STARE, SoundSource.PLAYERS, 1.0f, 1.0f);
             serverLevel.sendParticles(ParticleTypes.END_ROD, target.getX(), target.getY(1.0), target.getZ(), 10, 0.2, 0.3, 0.2, 0.01);
         }
 

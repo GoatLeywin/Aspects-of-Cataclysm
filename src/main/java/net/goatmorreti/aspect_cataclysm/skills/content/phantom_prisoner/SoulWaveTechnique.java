@@ -7,6 +7,10 @@ import net.goatmorreti.shadow_slave.capabilities.components.AspectComponent;
 import net.goatmorreti.shadow_slave.capabilities.providers.AspectComponentProvider;
 import net.goatmorreti.shadow_slave.skills.SkillBehavior;
 import net.goatmorreti.shadow_slave.skills.SkillMode;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -46,6 +50,11 @@ public final class SoulWaveTechnique {
             }
 
             float angleStep = 30.0F;
+
+            if (level instanceof ServerLevel serverLevel) {
+                serverLevel.playSound(null, user.blockPosition(), SoundEvents.WITHER_SHOOT, SoundSource.PLAYERS, 1.0f, 1.1f);
+                serverLevel.sendParticles(ParticleTypes.SOUL, user.getX(), user.getY() + 0.3, user.getZ(), 20, 0.4, 0.2, 0.4, 0.02);
+            }
 
             for (int i = 0; i < (spellLevel + 3); i++) {
                 float angle = (user.yBodyRot + (i - ((float) spellLevel / 2)) * angleStep);

@@ -12,11 +12,13 @@ public class TidalWardInnate extends InnateAbilityDefinition {
 
     @Override
     public String getDescription() {
-        return "The deep swallows sound whole - a little of that hush follows you everywhere now.";
+        return "The deep swallows sound whole - a little of that hush follows you everywhere now, more of it once you're underwater.";
     }
 
     @Override
     public void tick(Player player) {
-        BonusHelper.addResistance(player, BonusRegistry.SOUND_RESISTANCE, 0.5F);
+        if (player.level().isClientSide) return;
+
+        BonusHelper.addResistance(player, BonusRegistry.SOUND_RESISTANCE, player.isUnderWater() ? 0.85F : 0.5F);
     }
 }

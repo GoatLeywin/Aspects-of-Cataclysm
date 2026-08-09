@@ -12,11 +12,14 @@ public class LumberingBulkFlaw extends FlawDefinition {
 
     @Override
     public String getDescription() {
-        return "A body built like the Netherite Monstrosity's own bulk is a bigger target for anything that goes boom.";
+        return "A body built like the Netherite Monstrosity's own bulk is a bigger target for anything that goes boom - easiest to hit while standing still.";
     }
 
     @Override
     public void tick(Player player) {
-        BonusHelper.addVulnerability(player, AspectCataclysmRegistry.BLAST_VULNERABILITY, 1.0F);
+        if (player.level().isClientSide) return;
+
+        boolean stationary = player.getDeltaMovement().horizontalDistanceSqr() < 0.001;
+        BonusHelper.addVulnerability(player, AspectCataclysmRegistry.BLAST_VULNERABILITY, stationary ? 0.85F : 0.5F);
     }
 }

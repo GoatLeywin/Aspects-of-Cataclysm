@@ -13,9 +13,12 @@ import net.goatmorreti.shadow_slave.skills.SkillBehavior;
 import net.goatmorreti.shadow_slave.skills.SkillMode;
 import net.goatmorreti.shadow_slave.skills.SkillNode;
 import net.goatmorreti.shadow_slave.skills.SkillNodeType;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
@@ -71,6 +74,8 @@ public final class CallTheDeepAbility {
             RandomSource random = serverLevel.getRandom();
             int count = 3 + random.nextInt(3);
 
+            serverLevel.playSound(null, player.blockPosition(), SoundEvents.ELDER_GUARDIAN_AMBIENT, SoundSource.PLAYERS, 1.3f, 0.7f);
+
             for (int i = 0; i < count; i++) {
                 EntityType<? extends Mob> summonType = POSSIBLE_SUMMONS.get(random.nextInt(POSSIBLE_SUMMONS.size()));
                 Mob summoned = summonType.create(serverLevel);
@@ -83,6 +88,7 @@ public final class CallTheDeepAbility {
 
                 if (!serverLevel.addFreshEntity(summoned)) continue;
 
+                serverLevel.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, summoned.getX(), summoned.getY(), summoned.getZ(), 25, 0.3, 0.6, 0.3, 0.05);
                 bindAsAlly(player, summoned);
             }
         }

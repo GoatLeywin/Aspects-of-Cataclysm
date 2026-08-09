@@ -11,11 +11,15 @@ import net.goatmorreti.shadow_slave.skills.SkillNodeType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 
+import java.util.List;
 import java.util.function.Consumer;
 
-/** Old bones remember old wards - a brief guard against whatever eats at the soul. */
+/** Old bones remember old wards - a brief guard against whatever eats at the soul, old enough to shake off whatever curse currently clings to you. */
 public final class BoneWardAbility {
 
     private static final int DURATION_TICKS = 300;
@@ -45,7 +49,15 @@ public final class BoneWardAbility {
             if (!(user.level() instanceof ServerLevel serverLevel)) return;
 
             BonusHelper.addResistance(user, BonusRegistry.SOUL_RESISTANCE, 0.5F);
+            serverLevel.playSound(null, user.blockPosition(), SoundEvents.SKELETON_STEP, SoundSource.PLAYERS, 1.0f, 0.8f);
             serverLevel.sendParticles(ParticleTypes.SOUL, user.getX(), user.getY() + 1, user.getZ(), 20, 0.4, 0.6, 0.4, 0.02);
+
+            List<MobEffectInstance> harmful = user.getActiveEffects().stream()
+                    .filter(effect -> !effect.getEffect().isBeneficial())
+                    .toList();
+            if (!harmful.isEmpty()) {
+                user.removeEffect(harmful.get(0).getEffect());
+            }
 
             TaskSchedulerHelper.schedule(() -> BonusHelper.addResistance(user, BonusRegistry.SOUL_RESISTANCE, 0.0F), DURATION_TICKS);
         }

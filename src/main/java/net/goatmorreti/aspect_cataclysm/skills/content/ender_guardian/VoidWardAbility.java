@@ -11,11 +11,15 @@ import net.goatmorreti.shadow_slave.skills.SkillNodeType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 
 import java.util.function.Consumer;
 
-/** A brief ward of the same light that guards the Altar of Void. */
+/** A brief ward of the same light that guards the Altar of Void - and the same weightlessness that lets it float above the void entirely. */
 public final class VoidWardAbility {
 
     private static final int DURATION_TICKS = 300;
@@ -45,7 +49,9 @@ public final class VoidWardAbility {
             if (!(user.level() instanceof ServerLevel serverLevel)) return;
 
             BonusHelper.addResistance(user, BonusRegistry.CORRUPTION_RESISTANCE, 0.5F);
+            serverLevel.playSound(null, user.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 1.0f, 1.2f);
             serverLevel.sendParticles(ParticleTypes.END_ROD, user.getX(), user.getY() + 1, user.getZ(), 20, 0.4, 0.6, 0.4, 0.02);
+            user.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, DURATION_TICKS, 0));
 
             TaskSchedulerHelper.schedule(() -> BonusHelper.addResistance(user, BonusRegistry.CORRUPTION_RESISTANCE, 0.0F), DURATION_TICKS);
         }

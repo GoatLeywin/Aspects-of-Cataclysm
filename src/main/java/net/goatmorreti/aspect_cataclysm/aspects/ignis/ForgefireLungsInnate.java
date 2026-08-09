@@ -12,11 +12,13 @@ public class ForgefireLungsInnate extends InnateAbilityDefinition {
 
     @Override
     public String getDescription() {
-        return "Breathing forge-smoke long enough hardens something in you that rot can't touch anymore.";
+        return "Breathing forge-smoke long enough hardens something in you that rot can't touch anymore - least of all while you're aflame.";
     }
 
     @Override
     public void tick(Player player) {
-        BonusHelper.addResistance(player, BonusRegistry.WITHER_RESISTANCE, 0.5F);
+        if (player.level().isClientSide) return;
+
+        BonusHelper.addResistance(player, BonusRegistry.WITHER_RESISTANCE, player.isOnFire() ? 0.85F : 0.5F);
     }
 }

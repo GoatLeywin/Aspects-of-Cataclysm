@@ -12,11 +12,14 @@ public class SunbakedHideInnate extends InnateAbilityDefinition {
 
     @Override
     public String getDescription() {
-        return "Centuries under the desert sun left a hide that barely notices heat anymore.";
+        return "Centuries under the desert sun left a hide that barely notices heat anymore - least of all under open sky in daylight.";
     }
 
     @Override
     public void tick(Player player) {
-        BonusHelper.addResistance(player, BonusRegistry.FIRE_RESISTANCE, 0.5F);
+        if (player.level().isClientSide) return;
+
+        boolean underOpenSun = player.level().isDay() && player.level().canSeeSky(player.blockPosition());
+        BonusHelper.addResistance(player, BonusRegistry.FIRE_RESISTANCE, underOpenSun ? 0.75F : 0.5F);
     }
 }

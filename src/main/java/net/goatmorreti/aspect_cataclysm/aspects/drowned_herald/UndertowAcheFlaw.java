@@ -12,11 +12,13 @@ public class UndertowAcheFlaw extends FlawDefinition {
 
     @Override
     public String getDescription() {
-        return "Legs that remember being pulled under - solid ground never quite agrees with you, and falls hurt worse.";
+        return "Legs that remember being pulled under - solid ground never quite agrees with you, and moving fast on it pulls them off-balance.";
     }
 
     @Override
     public void tick(Player player) {
-        BonusHelper.addVulnerability(player, BonusRegistry.FALL_VULNERABILITY, 0.5F);
+        if (player.level().isClientSide) return;
+
+        BonusHelper.addVulnerability(player, BonusRegistry.FALL_VULNERABILITY, player.isSprinting() ? 0.85F : 0.5F);
     }
 }

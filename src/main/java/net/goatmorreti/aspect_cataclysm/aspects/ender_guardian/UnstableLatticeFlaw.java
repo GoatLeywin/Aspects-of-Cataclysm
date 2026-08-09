@@ -12,11 +12,14 @@ public class UnstableLatticeFlaw extends FlawDefinition {
 
     @Override
     public String getDescription() {
-        return "Whatever the Altar of Void rebuilt you out of doesn't hold together well under concussive force.";
+        return "Whatever the Altar of Void rebuilt you out of doesn't hold together well under concussive force - worst of all with nothing solid underfoot.";
     }
 
     @Override
     public void tick(Player player) {
-        BonusHelper.addVulnerability(player, AspectCataclysmRegistry.BLAST_VULNERABILITY, 0.5F);
+        if (player.level().isClientSide) return;
+
+        boolean airborne = !player.onGround() && !player.isInWater();
+        BonusHelper.addVulnerability(player, AspectCataclysmRegistry.BLAST_VULNERABILITY, airborne ? 0.85F : 0.5F);
     }
 }

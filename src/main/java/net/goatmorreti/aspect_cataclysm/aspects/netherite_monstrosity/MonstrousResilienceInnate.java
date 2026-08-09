@@ -12,11 +12,14 @@ public class MonstrousResilienceInnate extends InnateAbilityDefinition {
 
     @Override
     public String getDescription() {
-        return "Netherite-hard flesh shrugs off the withering rot that eats away at anyone else.";
+        return "Netherite-hard flesh shrugs off the withering rot that eats away at anyone else - hardest of all when your back is against the wall.";
     }
 
     @Override
     public void tick(Player player) {
-        BonusHelper.addResistance(player, BonusRegistry.WITHER_RESISTANCE, 0.5F);
+        if (player.level().isClientSide) return;
+
+        boolean lowHealth = player.getHealth() / player.getMaxHealth() < 0.3F;
+        BonusHelper.addResistance(player, BonusRegistry.WITHER_RESISTANCE, lowHealth ? 0.85F : 0.5F);
     }
 }

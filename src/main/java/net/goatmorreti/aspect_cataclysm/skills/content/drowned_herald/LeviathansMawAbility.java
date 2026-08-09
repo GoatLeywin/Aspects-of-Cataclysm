@@ -8,7 +8,8 @@ import net.goatmorreti.shadow_slave.skills.SkillNodeType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.Level;
@@ -49,6 +50,7 @@ public final class LeviathansMawAbility {
             if (target == null) return;
 
             target.hurt(serverLevel.damageSources().mobAttack(user), DAMAGE);
+            serverLevel.playSound(null, target.blockPosition(), SoundEvents.GUARDIAN_ATTACK, SoundSource.PLAYERS, 1.2f, 0.7f);
             serverLevel.sendParticles(ParticleTypes.SPLASH, target.getX(), target.getY(1.0), target.getZ(), 25, 0.4, 0.4, 0.4, 0.1);
         }
 

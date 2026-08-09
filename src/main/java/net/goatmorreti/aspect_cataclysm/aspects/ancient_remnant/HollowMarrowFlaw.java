@@ -12,11 +12,14 @@ public class HollowMarrowFlaw extends FlawDefinition {
 
     @Override
     public String getDescription() {
-        return "Bones hollowed out by centuries under the sand - sound rattles through them louder than it should.";
+        return "Bones hollowed out by centuries under the sand - sound rattles through them louder than it should, worst of all when you're standing still.";
     }
 
     @Override
     public void tick(Player player) {
-        BonusHelper.addVulnerability(player, AspectCataclysmRegistry.SOUND_VULNERABILITY, 1.0F);
+        if (player.level().isClientSide) return;
+
+        boolean stationary = player.getDeltaMovement().horizontalDistanceSqr() < 0.001;
+        BonusHelper.addVulnerability(player, AspectCataclysmRegistry.SOUND_VULNERABILITY, stationary ? 1.0F : 0.5F);
     }
 }

@@ -9,6 +9,8 @@ import net.goatmorreti.shadow_slave.skills.SkillNodeType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -54,6 +56,7 @@ public final class HeavyFootingAbility {
                 knockback.addTransientModifier(new AttributeModifier(KNOCKBACK_MOD_UUID, "Heavy Footing", 1.0, AttributeModifier.Operation.ADDITION));
             }
 
+            serverLevel.playSound(null, user.blockPosition(), SoundEvents.NETHERITE_BLOCK_STEP, SoundSource.PLAYERS, 1.3f, 0.7f);
             serverLevel.sendParticles(ParticleTypes.LARGE_SMOKE, user.getX(), user.getY(), user.getZ(), 15, 0.5, 0.1, 0.5, 0.01);
 
             TaskSchedulerHelper.schedule(() -> {

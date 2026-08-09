@@ -9,8 +9,12 @@ import net.goatmorreti.shadow_slave.skills.SkillBehavior;
 import net.goatmorreti.shadow_slave.skills.SkillMode;
 import net.goatmorreti.shadow_slave.skills.SkillNode;
 import net.goatmorreti.shadow_slave.skills.SkillNodeType;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 
@@ -55,10 +59,19 @@ public final class SoulKingAbility {
 
             if (TransformationHandler.getTransformationType(player) == maledictus) {
                 TransformationHandler.requestTransformation(player, null);
+                if (player.level() instanceof ServerLevel serverLevel) {
+                    serverLevel.playSound(null, player.blockPosition(), SoundEvents.SOUL_ESCAPE, SoundSource.PLAYERS, 1.2f, 0.8f);
+                }
                 return;
             }
 
             TransformationHandler.requestTransformation(player, maledictusId);
+
+            if (player.level() instanceof ServerLevel serverLevel) {
+                serverLevel.playSound(null, player.blockPosition(), SoundEvents.WITHER_SPAWN, SoundSource.PLAYERS, 1.0f, 0.8f);
+                serverLevel.sendParticles(ParticleTypes.SOUL, player.getX(), player.getY() + 1, player.getZ(), 60, 0.6, 1.0, 0.6, 0.05);
+                serverLevel.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, player.getX(), player.getY() + 0.2, player.getZ(), 30, 0.5, 0.3, 0.5, 0.02);
+            }
 
             TaskSchedulerHelper.scheduleWhile(
                     () -> player.getCapability(SoulCoreComponentProvider.SOUL_CORE)

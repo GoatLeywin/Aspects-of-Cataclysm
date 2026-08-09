@@ -8,6 +8,8 @@ import net.goatmorreti.shadow_slave.skills.SkillNodeType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -42,6 +44,7 @@ public final class GlacialWardAbility {
             if (!(user.level() instanceof ServerLevel serverLevel)) return;
 
             user.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 400, 1));
+            serverLevel.playSound(null, user.blockPosition(), SoundEvents.GLASS_PLACE, SoundSource.PLAYERS, 1.0f, 0.8f);
             serverLevel.sendParticles(ParticleTypes.ITEM_SNOWBALL, user.getX(), user.getY() + 1, user.getZ(), 25, 0.5, 0.7, 0.5, 0.05);
         }
     }

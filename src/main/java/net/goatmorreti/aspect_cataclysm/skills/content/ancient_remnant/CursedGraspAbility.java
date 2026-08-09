@@ -8,6 +8,8 @@ import net.goatmorreti.shadow_slave.skills.SkillNodeType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -51,6 +53,7 @@ public final class CursedGraspAbility {
             target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 160, 1));
             target.addEffect(new MobEffectInstance(MobEffects.UNLUCK, 160, 0));
 
+            serverLevel.playSound(null, user.blockPosition(), SoundEvents.EVOKER_CAST_SPELL, SoundSource.PLAYERS, 1.0f, 0.8f);
             serverLevel.sendParticles(ParticleTypes.SOUL, target.getX(), target.getY(1.0), target.getZ(), 15, 0.3, 0.4, 0.3, 0.02);
         }
 

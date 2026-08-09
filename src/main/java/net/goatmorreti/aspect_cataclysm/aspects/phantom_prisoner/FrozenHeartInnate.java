@@ -12,11 +12,14 @@ public class FrozenHeartInnate extends InnateAbilityDefinition {
 
     @Override
     public String getDescription() {
-        return "The frost that sealed Maledictus away runs in you too, and the cold simply stops touching you.";
+        return "The frost that sealed Maledictus away runs in you too, and the cold simply stops touching you - hardest of all when your back is against the wall.";
     }
 
     @Override
     public void tick(Player player) {
-        BonusHelper.addResistance(player, BonusRegistry.ICE_RESISTANCE, 0.5F);
+        if (player.level().isClientSide) return;
+
+        boolean lowHealth = player.getHealth() / player.getMaxHealth() < 0.3F;
+        BonusHelper.addResistance(player, BonusRegistry.ICE_RESISTANCE, lowHealth ? 0.85F : 0.5F);
     }
 }

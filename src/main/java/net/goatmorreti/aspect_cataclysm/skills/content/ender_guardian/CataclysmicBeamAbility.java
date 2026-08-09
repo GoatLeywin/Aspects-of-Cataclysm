@@ -9,6 +9,8 @@ import net.goatmorreti.shadow_slave.skills.SkillNodeType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -56,6 +58,7 @@ public final class CataclysmicBeamAbility {
             DamageSource deathLaser = CMDamageTypes.causeDeathLaserDamage(user, user);
             target.hurt(deathLaser, DAMAGE);
 
+            serverLevel.playSound(null, user.blockPosition(), SoundEvents.ENDER_DRAGON_SHOOT, SoundSource.PLAYERS, 1.0f, 0.9f);
             drawBeam(serverLevel, user.getEyePosition(), target.position().add(0, target.getBbHeight() / 2, 0));
         }
 

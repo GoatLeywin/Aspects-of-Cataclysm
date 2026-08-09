@@ -6,6 +6,10 @@ import net.goatmorreti.shadow_slave.capabilities.components.AspectComponent;
 import net.goatmorreti.shadow_slave.capabilities.providers.AspectComponentProvider;
 import net.goatmorreti.shadow_slave.skills.SkillBehavior;
 import net.goatmorreti.shadow_slave.skills.SkillMode;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -45,6 +49,10 @@ public final class PhantomBarrageTechnique {
 
             Level world = user.level();
 
+            if (world instanceof ServerLevel serverLevel) {
+                serverLevel.playSound(null, user.blockPosition(), SoundEvents.PHANTOM_FLAP, SoundSource.PLAYERS, 1.0f, 1.1f);
+            }
+
             float spreadAngle = 15.0f;
             float halfSpread = spreadAngle * (arrowCount - 1) / 2f;
 
@@ -67,8 +75,9 @@ public final class PhantomBarrageTechnique {
                 arrow.setDeltaMovement(xDir * speed, yDir * speed, zDir * speed);
                 arrow.setPos(user.getX(), user.getEyeY() - 0.1, user.getZ());
 
-                if (!world.isClientSide) {
-                    world.addFreshEntity(arrow);
+                if (world instanceof ServerLevel serverLevel) {
+                    serverLevel.addFreshEntity(arrow);
+                    serverLevel.sendParticles(ParticleTypes.SOUL, arrow.getX(), arrow.getY(), arrow.getZ(), 4, 0.05, 0.05, 0.05, 0.0);
                 }
             }
         }

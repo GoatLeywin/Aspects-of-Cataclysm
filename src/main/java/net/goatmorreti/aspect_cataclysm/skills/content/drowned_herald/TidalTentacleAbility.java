@@ -8,8 +8,11 @@ import net.goatmorreti.shadow_slave.skills.SkillBehavior;
 import net.goatmorreti.shadow_slave.skills.SkillMode;
 import net.goatmorreti.shadow_slave.skills.SkillNode;
 import net.goatmorreti.shadow_slave.skills.SkillNodeType;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.Level;
@@ -44,6 +47,9 @@ public final class TidalTentacleAbility {
 
             LivingEntity target = findTarget(user, level);
             if (target == null) return;
+
+            level.playSound(null, user.blockPosition(), SoundEvents.SQUID_SQUIRT, SoundSource.PLAYERS, 1.0f, 0.8f);
+            level.sendParticles(ParticleTypes.BUBBLE, user.getX(), user.getY() + 0.5, user.getZ(), 15, 0.3, 0.3, 0.3, 0.05);
 
             launchTentacle(user, target, level);
         }

@@ -11,11 +11,13 @@ import net.goatmorreti.shadow_slave.skills.SkillNodeType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 
 import java.util.function.Consumer;
 
-/** A brief shell of Ignis's own heat, warding off flame entirely for a moment. */
+/** A brief shell of Ignis's own heat, warding off flame entirely for a moment - hot enough to melt away any frost that had already taken hold. */
 public final class EmberShieldAbility {
 
     private static final int DURATION_TICKS = 300;
@@ -45,7 +47,9 @@ public final class EmberShieldAbility {
             if (!(user.level() instanceof ServerLevel serverLevel)) return;
 
             BonusHelper.addResistance(user, BonusRegistry.FIRE_RESISTANCE, 1.0F);
+            serverLevel.playSound(null, user.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 1.0f, 1.1f);
             serverLevel.sendParticles(ParticleTypes.FLAME, user.getX(), user.getY() + 1, user.getZ(), 20, 0.4, 0.6, 0.4, 0.01);
+            user.setTicksFrozen(0);
 
             TaskSchedulerHelper.schedule(() -> BonusHelper.addResistance(user, BonusRegistry.FIRE_RESISTANCE, 0.0F), DURATION_TICKS);
         }

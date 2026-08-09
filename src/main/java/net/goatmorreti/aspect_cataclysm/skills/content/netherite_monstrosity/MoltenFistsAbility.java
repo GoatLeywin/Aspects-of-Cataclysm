@@ -9,6 +9,8 @@ import net.goatmorreti.shadow_slave.skills.SkillNodeType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -58,6 +60,7 @@ public final class MoltenFistsAbility {
                 target.setSecondsOnFire(3);
             }
 
+            serverLevel.playSound(null, user.blockPosition(), SoundEvents.MAGMA_CUBE_SQUISH, SoundSource.PLAYERS, 1.0f, 0.8f);
             serverLevel.sendParticles(ParticleTypes.LAVA, user.getX(), user.getY() + 1, user.getZ(), 15, 0.3, 0.4, 0.3, 0.01);
 
             TaskSchedulerHelper.schedule(() -> {
