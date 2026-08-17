@@ -6,21 +6,20 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import net.goatmorreti.aspect_cataclysm.client.PhantomFormLayer;
 import net.goatmorreti.aspect_cataclysm.client.SoulInfusedLayer;
+import net.goatmorreti.aspect_cataclysm.effects.PhantomFormEffectListener;
 import net.goatmorreti.aspect_cataclysm.transformation.MaledictusTransformationAnimations;
 import net.goatmorreti.aspect_cataclysm.registry.AspectCataclysmRegistry;
 import net.goatmorreti.aspect_cataclysm.registry.ModEffects;
-import net.goatmorreti.shadow_slave.api.AddonRegistrationEvent;
+import net.lostfromsleep.dots.api.AddonRegistrationEvent;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
-import net.minecraftforge.client.event.EntityRenderersEvent;
-import net.minecraftforge.client.event.RenderPlayerEvent;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.RegisterCommandsEvent;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraft.client.resources.PlayerSkin;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.common.NeoForge;
 
 import java.io.*;
 import java.nio.file.Files;
@@ -31,15 +30,14 @@ import java.nio.file.StandardOpenOption;
 public class AspectCataclysm {
     public static final String MODID = "aspect_cataclysm";
 
-    public AspectCataclysm() {
-        IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
-
+    public AspectCataclysm(IEventBus modEventBus) {
         modEventBus.addListener(ClientSetup::onClientSetup);
+        modEventBus.addListener(ClientSetup::onAddLayers);
 
         ModEffects.register(modEventBus);
 
-        MinecraftForge.EVENT_BUS.register(this);
-        MinecraftForge.EVENT_BUS.addListener(this::onAddonRegistration);
+        NeoForge.EVENT_BUS.addListener(this::onAddonRegistration);
+        PhantomFormEffectListener.register(NeoForge.EVENT_BUS);
     }
 
     /**
@@ -61,12 +59,11 @@ public class AspectCataclysm {
 
     public static class ClientSetup {
         public static void onClientSetup(FMLClientSetupEvent event) {
-            FMLJavaModLoadingContext.get().getModEventBus().addListener(ClientSetup::onAddLayers);
             MaledictusTransformationAnimations.register();
         }
 
         public static void onAddLayers(EntityRenderersEvent.AddLayers event) {
-            for (String skin : event.getSkins()) {
+            for (PlayerSkin.Model skin : event.getSkins()) {
                 PlayerRenderer renderer = event.getSkin(skin);
                 if (renderer != null) {
                     renderer.addLayer(new SoulInfusedLayer<>(renderer));
@@ -77,4 +74,3 @@ public class AspectCataclysm {
         }
     }
 }
-

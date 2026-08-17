@@ -1,10 +1,10 @@
 package net.goatmorreti.aspect_cataclysm.skills.content.drowned_herald;
 
 import net.goatmorreti.aspect_cataclysm.AspectCataclysm;
-import net.goatmorreti.shadow_slave.skills.SkillBehavior;
-import net.goatmorreti.shadow_slave.skills.SkillMode;
-import net.goatmorreti.shadow_slave.skills.SkillNode;
-import net.goatmorreti.shadow_slave.skills.SkillNodeType;
+import net.lostfromsleep.dots.skills.SkillBehavior;
+import net.lostfromsleep.dots.skills.SkillMode;
+import net.lostfromsleep.dots.skills.SkillNode;
+import net.lostfromsleep.dots.skills.SkillNodeType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -38,7 +38,7 @@ public final class RiptidePullAbility {
     }
 
     private static ResourceLocation icon(String name) {
-        return new ResourceLocation(AspectCataclysm.MODID, "textures/gui/skills/" + name + ".png");
+        return ResourceLocation.fromNamespaceAndPath(AspectCataclysm.MODID, "textures/gui/skills/" + name + ".png");
     }
 
     private static final class RiptidePullBehavior implements SkillBehavior {
@@ -53,7 +53,7 @@ public final class RiptidePullAbility {
                 target.hurtMarked = true;
             }
 
-            serverLevel.playSound(null, user.blockPosition(), SoundEvents.TRIDENT_RIPTIDE_2, SoundSource.PLAYERS, 1.0f, 1.0f);
+            serverLevel.playSound(null, user.blockPosition(), SoundEvents.TRIDENT_RIPTIDE_2.value(), SoundSource.PLAYERS, 1.0f, 1.0f);
             serverLevel.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, user.getX(), user.getY() + 0.2, user.getZ(), 40, RADIUS / 2, 0.2, RADIUS / 2, 0.05);
         }
     }

@@ -1,8 +1,8 @@
 package net.goatmorreti.aspect_cataclysm.transformation;
 
-import net.goatmorreti.shadow_slave.helpers.TaskSchedulerHelper;
-import net.goatmorreti.shadow_slave.transformation.TransformationAbility;
-import net.goatmorreti.shadow_slave.transformation.TransformationAnimations;
+import net.lostfromsleep.dots.helpers.TaskSchedulerHelper;
+import net.lostfromsleep.dots.transformation.TransformationAbility;
+import net.lostfromsleep.dots.transformation.TransformationAnimations;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 

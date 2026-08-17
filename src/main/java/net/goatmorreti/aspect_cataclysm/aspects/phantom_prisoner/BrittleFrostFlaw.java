@@ -1,8 +1,8 @@
 package net.goatmorreti.aspect_cataclysm.aspects.phantom_prisoner;
 
 import net.goatmorreti.aspect_cataclysm.registry.AspectCataclysmRegistry;
-import net.goatmorreti.shadow_slave.aspects.flaw.FlawDefinition;
-import net.goatmorreti.shadow_slave.helpers.BonusHelper;
+import net.lostfromsleep.dots.aspects.flaw.FlawDefinition;
+import net.lostfromsleep.dots.helpers.BonusHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;
 

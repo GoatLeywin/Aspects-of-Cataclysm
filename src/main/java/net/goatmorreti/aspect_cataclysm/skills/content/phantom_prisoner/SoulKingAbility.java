@@ -2,13 +2,14 @@ package net.goatmorreti.aspect_cataclysm.skills.content.phantom_prisoner;
 
 import com.github.L_Ender.cataclysm.init.ModEntities;
 import net.goatmorreti.aspect_cataclysm.AspectCataclysm;
-import net.goatmorreti.shadow_slave.capabilities.providers.SoulCoreComponentProvider;
-import net.goatmorreti.shadow_slave.handlers.TransformationHandler;
-import net.goatmorreti.shadow_slave.helpers.TaskSchedulerHelper;
-import net.goatmorreti.shadow_slave.skills.SkillBehavior;
-import net.goatmorreti.shadow_slave.skills.SkillMode;
-import net.goatmorreti.shadow_slave.skills.SkillNode;
-import net.goatmorreti.shadow_slave.skills.SkillNodeType;
+import net.lostfromsleep.dots.handlers.TransformationHandler;
+import net.lostfromsleep.dots.playerdata.PlayerDataAttachments;
+import net.lostfromsleep.dots.playerdata.SoulCoreComponent;
+import net.lostfromsleep.dots.helpers.TaskSchedulerHelper;
+import net.lostfromsleep.dots.skills.SkillBehavior;
+import net.lostfromsleep.dots.skills.SkillMode;
+import net.lostfromsleep.dots.skills.SkillNode;
+import net.lostfromsleep.dots.skills.SkillNodeType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -46,7 +47,7 @@ public final class SoulKingAbility {
     }
 
     private static ResourceLocation icon(String name) {
-        return new ResourceLocation(AspectCataclysm.MODID, "textures/gui/skills/" + name + ".png");
+        return ResourceLocation.fromNamespaceAndPath(AspectCataclysm.MODID, "textures/gui/skills/" + name + ".png");
     }
 
     private static final class SoulKingBehavior implements SkillBehavior {
@@ -60,7 +61,7 @@ public final class SoulKingAbility {
             if (TransformationHandler.getTransformationType(player) == maledictus) {
                 TransformationHandler.requestTransformation(player, null);
                 if (player.level() instanceof ServerLevel serverLevel) {
-                    serverLevel.playSound(null, player.blockPosition(), SoundEvents.SOUL_ESCAPE, SoundSource.PLAYERS, 1.2f, 0.8f);
+                    serverLevel.playSound(null, player.blockPosition(), SoundEvents.SOUL_ESCAPE.value(), SoundSource.PLAYERS, 1.2f, 0.8f);
                 }
                 return;
             }
@@ -74,16 +75,15 @@ public final class SoulKingAbility {
             }
 
             TaskSchedulerHelper.scheduleWhile(
-                    () -> player.getCapability(SoulCoreComponentProvider.SOUL_CORE)
-                            .map(soul -> soul.getSoulEssence() >= DRAIN_PER_TICK)
-                            .orElse(false)
+                    () -> player.getData(PlayerDataAttachments.SOUL_CORE.get()).getSoulEssence() >= DRAIN_PER_TICK
                             && TransformationHandler.getTransformationType(player) == maledictus,
-                    tick -> player.getCapability(SoulCoreComponentProvider.SOUL_CORE).ifPresent(soul -> {
+                    tick -> {
+                        SoulCoreComponent soul = player.getData(PlayerDataAttachments.SOUL_CORE.get());
                         soul.drainSoulEssence(DRAIN_PER_TICK);
                         if (soul.getSoulEssence() < DRAIN_PER_TICK) {
                             TransformationHandler.requestTransformation(player, null);
                         }
-                    })
+                    }
             );
         }
     }

@@ -23,12 +23,12 @@ import net.goatmorreti.aspect_cataclysm.skills.content.ender_guardian.EnderGuard
 import net.goatmorreti.aspect_cataclysm.skills.content.ignis.IgnisContent;
 import net.goatmorreti.aspect_cataclysm.skills.content.netherite_monstrosity.NetheriteMonstrosityContent;
 import net.goatmorreti.aspect_cataclysm.skills.content.phantom_prisoner.PhantomPrisonerContent;
-import net.goatmorreti.shadow_slave.api.AttributeAPI;
-import net.goatmorreti.shadow_slave.api.EnchantmentAPI;
-import net.goatmorreti.shadow_slave.api.MemoryAPI;
-import net.goatmorreti.shadow_slave.api.SkillAPI;
-import net.goatmorreti.shadow_slave.api.TransformationAPI;
-import net.goatmorreti.shadow_slave.registry.BonusRegistry;
+import net.lostfromsleep.dots.api.AttributeAPI;
+import net.lostfromsleep.dots.api.EnchantmentAPI;
+import net.lostfromsleep.dots.api.MemoryAPI;
+import net.lostfromsleep.dots.api.SkillAPI;
+import net.lostfromsleep.dots.api.TransformationAPI;
+import net.lostfromsleep.dots.registry.BonusRegistry;
 import net.minecraft.world.damagesource.DamageTypes;
 
 public class AspectCataclysmRegistry {

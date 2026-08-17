@@ -1,10 +1,10 @@
 package net.goatmorreti.aspect_cataclysm.skills.content.ignis;
 
 import net.goatmorreti.aspect_cataclysm.AspectCataclysm;
-import net.goatmorreti.shadow_slave.skills.SkillBehavior;
-import net.goatmorreti.shadow_slave.skills.SkillMode;
-import net.goatmorreti.shadow_slave.skills.SkillNode;
-import net.goatmorreti.shadow_slave.skills.SkillNodeType;
+import net.lostfromsleep.dots.skills.SkillBehavior;
+import net.lostfromsleep.dots.skills.SkillMode;
+import net.lostfromsleep.dots.skills.SkillNode;
+import net.lostfromsleep.dots.skills.SkillNodeType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -38,7 +38,7 @@ public final class HeatwaveAbility {
     }
 
     private static ResourceLocation icon(String name) {
-        return new ResourceLocation(AspectCataclysm.MODID, "textures/gui/skills/" + name + ".png");
+        return ResourceLocation.fromNamespaceAndPath(AspectCataclysm.MODID, "textures/gui/skills/" + name + ".png");
     }
 
     private static final class HeatwaveBehavior implements SkillBehavior {
@@ -54,7 +54,7 @@ public final class HeatwaveAbility {
                 Vec3 toTarget = target.position().subtract(origin).normalize();
                 if (look.dot(toTarget) < 0.6) continue;
 
-                target.setSecondsOnFire(4);
+                target.igniteForSeconds(4);
                 Vec3 push = toTarget.scale(PUSH_STRENGTH);
                 target.setDeltaMovement(target.getDeltaMovement().add(push.x, 0.3, push.z));
                 target.hurtMarked = true;

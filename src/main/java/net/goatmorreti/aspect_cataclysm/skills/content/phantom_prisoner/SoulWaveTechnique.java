@@ -2,11 +2,11 @@ package net.goatmorreti.aspect_cataclysm.skills.content.phantom_prisoner;
 
 import com.github.L_Ender.cataclysm.entity.effect.ScreenShake_Entity;
 import com.github.L_Ender.cataclysm.entity.projectile.Axe_Blade_Entity;
-import net.goatmorreti.shadow_slave.aspects.AbstractAspectRank.SoulRank;
-import net.goatmorreti.shadow_slave.capabilities.components.AspectComponent;
-import net.goatmorreti.shadow_slave.capabilities.providers.AspectComponentProvider;
-import net.goatmorreti.shadow_slave.skills.SkillBehavior;
-import net.goatmorreti.shadow_slave.skills.SkillMode;
+import net.lostfromsleep.dots.aspects.AbstractAspectRank.SoulRank;
+import net.lostfromsleep.dots.playerdata.AspectComponent;
+import net.lostfromsleep.dots.playerdata.PlayerDataAttachments;
+import net.lostfromsleep.dots.skills.SkillBehavior;
+import net.lostfromsleep.dots.skills.SkillMode;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -35,7 +35,7 @@ public final class SoulWaveTechnique {
             SoulRank rank = SoulRank.Master;
 
             if (user instanceof Player player) {
-                AspectComponent aspectComponent = player.getCapability(AspectComponentProvider.ASPECT).orElse(null);
+                AspectComponent aspectComponent = player.getData(PlayerDataAttachments.ASPECT.get());
                 if (aspectComponent != null && aspectComponent.getAspectRank() != null) {
                     rank = aspectComponent.getAspectRank().getSoulRank();
                 }

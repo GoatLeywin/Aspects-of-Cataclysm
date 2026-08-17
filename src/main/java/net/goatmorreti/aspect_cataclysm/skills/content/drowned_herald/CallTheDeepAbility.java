@@ -3,16 +3,16 @@ package net.goatmorreti.aspect_cataclysm.skills.content.drowned_herald;
 import com.github.L_Ender.cataclysm.init.ModEntities;
 import com.github.L_Ender.cataclysm.init.ModItems;
 import net.goatmorreti.aspect_cataclysm.AspectCataclysm;
-import net.goatmorreti.shadow_slave.entities.echo.IEchoEntity;
-import net.goatmorreti.shadow_slave.goals.EchoFollowOwnerGoal;
-import net.goatmorreti.shadow_slave.goals.EchoHurtByTargetGoal;
-import net.goatmorreti.shadow_slave.goals.EchoOwnerHurtByTargetGoal;
-import net.goatmorreti.shadow_slave.goals.EchoOwnerHurtTargetGoal;
-import net.goatmorreti.shadow_slave.goals.EchoTeammateHurtByTargetGoal;
-import net.goatmorreti.shadow_slave.skills.SkillBehavior;
-import net.goatmorreti.shadow_slave.skills.SkillMode;
-import net.goatmorreti.shadow_slave.skills.SkillNode;
-import net.goatmorreti.shadow_slave.skills.SkillNodeType;
+import net.lostfromsleep.dots.entities.echo.IEchoEntity;
+import net.lostfromsleep.dots.goals.EchoFollowOwnerGoal;
+import net.lostfromsleep.dots.goals.EchoHurtByTargetGoal;
+import net.lostfromsleep.dots.goals.EchoOwnerHurtByTargetGoal;
+import net.lostfromsleep.dots.goals.EchoOwnerHurtTargetGoal;
+import net.lostfromsleep.dots.goals.EchoTeammateHurtByTargetGoal;
+import net.lostfromsleep.dots.skills.SkillBehavior;
+import net.lostfromsleep.dots.skills.SkillMode;
+import net.lostfromsleep.dots.skills.SkillNode;
+import net.lostfromsleep.dots.skills.SkillNodeType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -57,7 +57,7 @@ public final class CallTheDeepAbility {
     }
 
     private static ResourceLocation icon(String name) {
-        return new ResourceLocation(AspectCataclysm.MODID, "textures/gui/skills/" + name + ".png");
+        return ResourceLocation.fromNamespaceAndPath(AspectCataclysm.MODID, "textures/gui/skills/" + name + ".png");
     }
 
     private static final class CallTheDeepBehavior implements SkillBehavior {

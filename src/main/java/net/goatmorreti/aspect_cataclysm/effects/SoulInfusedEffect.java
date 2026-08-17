@@ -1,7 +1,7 @@
 package net.goatmorreti.aspect_cataclysm.effects;
 
-import net.goatmorreti.shadow_slave.helpers.BonusHelper;
-import net.goatmorreti.shadow_slave.registry.BonusRegistry;
+import net.lostfromsleep.dots.helpers.BonusHelper;
+import net.lostfromsleep.dots.registry.BonusRegistry;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
@@ -12,12 +12,13 @@ public class SoulInfusedEffect extends MobEffect {
     }
 
     @Override
-    public boolean isDurationEffectTick(int duration, int amplifier) {
+    public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
         return true;
     }
 
     @Override
-    public void applyEffectTick(LivingEntity entity, int amplifier) {
+    public boolean applyEffectTick(LivingEntity entity, int amplifier) {
         BonusHelper.addPlayerDamageBonus(entity, BonusRegistry.SOUL_BONUS, ((float) (amplifier + 1) / 10));
+        return true;
     }
 }

@@ -5,7 +5,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.AttributeMap;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
@@ -14,20 +13,17 @@ public class PhantomFormEffect extends MobEffect {
         super(MobEffectCategory.BENEFICIAL, 0x66ccff); // Light blue color
     }
 
-    @Override
-    public void removeAttributeModifiers(LivingEntity entity, AttributeMap attributeMap, int amplifier) {
-        super.removeAttributeModifiers(entity, attributeMap, amplifier);
-
-        entity.noPhysics = false;
-    }
+    // noPhysics is reset on effect end by PhantomFormEffectListener (registered on
+    // NeoForge.EVENT_BUS) - removeAttributeModifiers(AttributeMap) no longer takes the
+    // LivingEntity it would need to do that here directly.
 
     @Override
-    public boolean isDurationEffectTick(int duration, int amplifier) {
+    public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
         return true;
     }
 
     @Override
-    public void applyEffectTick(LivingEntity entity, int amplifier) {
+    public boolean applyEffectTick(LivingEntity entity, int amplifier) {
         Vec3 movement = entity.getDeltaMovement();
         double yVel = movement.y;
 
@@ -51,6 +47,7 @@ public class PhantomFormEffect extends MobEffect {
 
         entity.setDeltaMovement(movement);
         entity.fallDistance = 0;
+        return true;
     }
 
 }

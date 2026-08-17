@@ -1,10 +1,10 @@
 package net.goatmorreti.aspect_cataclysm.aspects.phantom_prisoner;
 
-import net.goatmorreti.shadow_slave.aspects.innate.InnateAbilityDefinition;
-import net.goatmorreti.shadow_slave.capabilities.components.SoulCoreComponent;
-import net.goatmorreti.shadow_slave.capabilities.providers.SoulCoreComponentProvider;
-import net.goatmorreti.shadow_slave.helpers.BonusHelper;
-import net.goatmorreti.shadow_slave.registry.BonusRegistry;
+import net.lostfromsleep.dots.aspects.innate.InnateAbilityDefinition;
+import net.lostfromsleep.dots.playerdata.PlayerDataAttachments;
+import net.lostfromsleep.dots.playerdata.SoulCoreComponent;
+import net.lostfromsleep.dots.helpers.BonusHelper;
+import net.lostfromsleep.dots.registry.BonusRegistry;
 import net.minecraft.world.entity.player.Player;
 
 public class UndyingChillInnate extends InnateAbilityDefinition {
@@ -23,7 +23,7 @@ public class UndyingChillInnate extends InnateAbilityDefinition {
     public void tick(Player player) {
         if (player.level().isClientSide) return;
 
-        SoulCoreComponent soul = player.getCapability(SoulCoreComponentProvider.SOUL_CORE).orElse(null);
+        SoulCoreComponent soul = player.getData(PlayerDataAttachments.SOUL_CORE.get());
         boolean lowEssence = soul != null && soul.getMaxSoulEssence() > 0
                 && soul.getSoulEssence() / soul.getMaxSoulEssence() < LOW_ESSENCE_THRESHOLD;
 

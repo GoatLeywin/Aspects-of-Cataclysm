@@ -1,13 +1,13 @@
 package net.goatmorreti.aspect_cataclysm.skills.content.phantom_prisoner;
 
-import com.github.L_Ender.cataclysm.config.CMConfig;
+import com.github.L_Ender.cataclysm.config.CMCommonConfig;
 import com.github.L_Ender.cataclysm.entity.projectile.Phantom_Halberd_Entity;
 import com.github.L_Ender.cataclysm.init.ModParticle;
-import net.goatmorreti.shadow_slave.aspects.AbstractAspectRank.SoulRank;
-import net.goatmorreti.shadow_slave.capabilities.components.AspectComponent;
-import net.goatmorreti.shadow_slave.capabilities.providers.AspectComponentProvider;
-import net.goatmorreti.shadow_slave.skills.SkillBehavior;
-import net.goatmorreti.shadow_slave.skills.SkillMode;
+import net.lostfromsleep.dots.aspects.AbstractAspectRank.SoulRank;
+import net.lostfromsleep.dots.playerdata.AspectComponent;
+import net.lostfromsleep.dots.playerdata.PlayerDataAttachments;
+import net.lostfromsleep.dots.skills.SkillBehavior;
+import net.lostfromsleep.dots.skills.SkillMode;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
@@ -43,7 +43,7 @@ public final class PhantomBladesTechnique {
             SoulRank rank = SoulRank.Master;
 
             if (user instanceof Player player) {
-                AspectComponent aspectComponent = player.getCapability(AspectComponentProvider.ASPECT).orElse(null);
+                AspectComponent aspectComponent = player.getData(PlayerDataAttachments.ASPECT.get());
                 if (aspectComponent != null && aspectComponent.getAspectRank() != null) {
                     rank = aspectComponent.getAspectRank().getSoulRank();
                 }
@@ -56,7 +56,7 @@ public final class PhantomBladesTechnique {
             double damageScale = Math.pow(2, delta);
 
             double initialRadius = 1.0 * radiusScale;
-            float halberdDamage = (float) (CMConfig.PhantomHalberddamage * damageScale);
+            float halberdDamage = (float) (CMCommonConfig.Maledictus.PhantomHalberdDamage * damageScale);
 
             if (level instanceof ServerLevel serverLevel) {
                 serverLevel.playSound(null, user.blockPosition(), SoundEvents.EVOKER_CAST_SPELL, SoundSource.PLAYERS, 1.0f, 1.0f);

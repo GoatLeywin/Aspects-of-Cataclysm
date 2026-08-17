@@ -1,8 +1,8 @@
 package net.goatmorreti.aspect_cataclysm.aspects.drowned_herald;
 
-import net.goatmorreti.shadow_slave.aspects.innate.InnateAbilityDefinition;
-import net.goatmorreti.shadow_slave.helpers.BonusHelper;
-import net.goatmorreti.shadow_slave.registry.BonusRegistry;
+import net.lostfromsleep.dots.aspects.innate.InnateAbilityDefinition;
+import net.lostfromsleep.dots.helpers.BonusHelper;
+import net.lostfromsleep.dots.registry.BonusRegistry;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
@@ -39,7 +39,7 @@ public class LeviathansBlessingInnate extends InnateAbilityDefinition {
         if (random.nextFloat() >= TRIBUTE_CHANCE) return;
 
         List<MobEffectInstance> negativeEffects = attacker.getActiveEffects().stream()
-                .filter(effect -> effect.getEffect().getCategory() == MobEffectCategory.HARMFUL)
+                .filter(effect -> effect.getEffect().value().getCategory() == MobEffectCategory.HARMFUL)
                 .collect(Collectors.toList());
         if (negativeEffects.isEmpty()) return;
 

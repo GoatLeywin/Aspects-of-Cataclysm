@@ -20,7 +20,7 @@ public class CustomRenderLayers {
 
     private static final RenderStateShard.ShaderStateShard SHADER = new RenderStateShard.ShaderStateShard(GameRenderer::getRendertypeEntityTranslucentShader);
 
-    private static final RenderStateShard.TextureStateShard TEXTURE = new RenderStateShard.TextureStateShard(new ResourceLocation("minecraft", "textures/entity/steve.png"), false, false);
+    private static final RenderStateShard.TextureStateShard TEXTURE = new RenderStateShard.TextureStateShard(ResourceLocation.fromNamespaceAndPath("minecraft", "textures/entity/steve.png"), false, false);
 
     private static final RenderStateShard.WriteMaskStateShard COLOR_WRITE = new RenderStateShard.WriteMaskStateShard(true, true); // write alpha now
 

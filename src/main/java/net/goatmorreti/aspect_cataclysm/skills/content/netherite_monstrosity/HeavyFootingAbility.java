@@ -1,11 +1,11 @@
 package net.goatmorreti.aspect_cataclysm.skills.content.netherite_monstrosity;
 
 import net.goatmorreti.aspect_cataclysm.AspectCataclysm;
-import net.goatmorreti.shadow_slave.helpers.TaskSchedulerHelper;
-import net.goatmorreti.shadow_slave.skills.SkillBehavior;
-import net.goatmorreti.shadow_slave.skills.SkillMode;
-import net.goatmorreti.shadow_slave.skills.SkillNode;
-import net.goatmorreti.shadow_slave.skills.SkillNodeType;
+import net.lostfromsleep.dots.helpers.TaskSchedulerHelper;
+import net.lostfromsleep.dots.skills.SkillBehavior;
+import net.lostfromsleep.dots.skills.SkillMode;
+import net.lostfromsleep.dots.skills.SkillNode;
+import net.lostfromsleep.dots.skills.SkillNodeType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -16,16 +16,14 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 
-import java.nio.charset.StandardCharsets;
-import java.util.UUID;
 import java.util.function.Consumer;
 
 /** Plant your feet like the Monstrosity's own bulk - nothing is knocking you anywhere for a while. */
 public final class HeavyFootingAbility {
 
     private static final int DURATION_TICKS = 200;
-    private static final UUID KNOCKBACK_MOD_UUID =
-            UUID.nameUUIDFromBytes("aspect_cataclysm:heavy_footing/knockback".getBytes(StandardCharsets.UTF_8));
+    private static final ResourceLocation KNOCKBACK_MOD_UUID =
+            ResourceLocation.fromNamespaceAndPath("aspect_cataclysm", "heavy_footing/knockback");
 
     private HeavyFootingAbility() {
     }
@@ -43,7 +41,7 @@ public final class HeavyFootingAbility {
     }
 
     private static ResourceLocation icon(String name) {
-        return new ResourceLocation(AspectCataclysm.MODID, "textures/gui/skills/" + name + ".png");
+        return ResourceLocation.fromNamespaceAndPath(AspectCataclysm.MODID, "textures/gui/skills/" + name + ".png");
     }
 
     private static final class HeavyFootingBehavior implements SkillBehavior {
@@ -53,7 +51,7 @@ public final class HeavyFootingAbility {
 
             AttributeInstance knockback = user.getAttribute(Attributes.KNOCKBACK_RESISTANCE);
             if (knockback != null && knockback.getModifier(KNOCKBACK_MOD_UUID) == null) {
-                knockback.addTransientModifier(new AttributeModifier(KNOCKBACK_MOD_UUID, "Heavy Footing", 1.0, AttributeModifier.Operation.ADDITION));
+                knockback.addTransientModifier(new AttributeModifier(KNOCKBACK_MOD_UUID, 1.0, AttributeModifier.Operation.ADD_VALUE));
             }
 
             serverLevel.playSound(null, user.blockPosition(), SoundEvents.NETHERITE_BLOCK_STEP, SoundSource.PLAYERS, 1.3f, 0.7f);
