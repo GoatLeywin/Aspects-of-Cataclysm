@@ -1,12 +1,12 @@
 package net.goatmorreti.aspect_cataclysm.aspects.ignis;
 
 import net.goatmorreti.aspect_cataclysm.AspectCataclysm;
-import net.goatmorreti.shadow_slave.api.ElementAPI;
-import net.goatmorreti.shadow_slave.aspects.AbstractAspectRank.SoulRank;
-import net.goatmorreti.shadow_slave.aspects.AspectRankTier;
-import net.goatmorreti.shadow_slave.aspects.Element;
-import net.goatmorreti.shadow_slave.aspects.ability.AspectAbilityKit;
-import net.goatmorreti.shadow_slave.handlers.AspectNameHandler;
+import net.lostfromsleep.dots.api.ElementAPI;
+import net.lostfromsleep.dots.aspects.AbstractAspectRank.SoulRank;
+import net.lostfromsleep.dots.aspects.AspectRankTier;
+import net.lostfromsleep.dots.aspects.Element;
+import net.lostfromsleep.dots.aspects.ability.AspectAbilityKit;
+import net.lostfromsleep.dots.handlers.AspectNameHandler;
 import net.minecraft.resources.ResourceLocation;
 
 import java.util.List;
@@ -15,7 +15,7 @@ import java.util.Map;
 public final class IgnisAspect {
     public static final Element ELEMENT = ElementAPI.registerElement("fire", "Fire");
 
-    private static final ResourceLocation IGNIS_EMBER_ATTRIBUTE = new ResourceLocation(AspectCataclysm.MODID, "ignis_ember");
+    private static final ResourceLocation IGNIS_EMBER_ATTRIBUTE = ResourceLocation.fromNamespaceAndPath(AspectCataclysm.MODID, "ignis_ember");
 
     private IgnisAspect() {
     }

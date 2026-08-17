@@ -2,13 +2,13 @@ package net.goatmorreti.aspect_cataclysm.skills.content.phantom_prisoner;
 
 import net.goatmorreti.aspect_cataclysm.AspectCataclysm;
 import net.goatmorreti.aspect_cataclysm.registry.ModEffects;
-import net.goatmorreti.shadow_slave.aspects.AbstractAspectRank.SoulRank;
-import net.goatmorreti.shadow_slave.capabilities.components.AspectComponent;
-import net.goatmorreti.shadow_slave.capabilities.providers.AspectComponentProvider;
-import net.goatmorreti.shadow_slave.skills.SkillBehavior;
-import net.goatmorreti.shadow_slave.skills.SkillMode;
-import net.goatmorreti.shadow_slave.skills.SkillNode;
-import net.goatmorreti.shadow_slave.skills.SkillNodeType;
+import net.lostfromsleep.dots.aspects.AbstractAspectRank.SoulRank;
+import net.lostfromsleep.dots.playerdata.AspectComponent;
+import net.lostfromsleep.dots.playerdata.PlayerDataAttachments;
+import net.lostfromsleep.dots.skills.SkillBehavior;
+import net.lostfromsleep.dots.skills.SkillMode;
+import net.lostfromsleep.dots.skills.SkillNode;
+import net.lostfromsleep.dots.skills.SkillNodeType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -38,14 +38,14 @@ public final class PhantomFormAbility {
     }
 
     private static ResourceLocation icon(String name) {
-        return new ResourceLocation(AspectCataclysm.MODID, "textures/gui/skills/" + name + ".png");
+        return ResourceLocation.fromNamespaceAndPath(AspectCataclysm.MODID, "textures/gui/skills/" + name + ".png");
     }
 
     private static final class PhantomFormBehavior implements SkillBehavior {
         @Override
         public void activate(LivingEntity user) {
-            if (user.hasEffect(ModEffects.PHANTOM_FORM.get())) {
-                user.removeEffect(ModEffects.PHANTOM_FORM.get());
+            if (user.hasEffect(ModEffects.PHANTOM_FORM)) {
+                user.removeEffect(ModEffects.PHANTOM_FORM);
                 if (user.level() instanceof ServerLevel serverLevel) {
                     serverLevel.playSound(null, user.blockPosition(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1.0f, 1.3f);
                 }
@@ -54,14 +54,14 @@ public final class PhantomFormAbility {
 
             int amplifier = 0;
             if (user instanceof Player player) {
-                AspectComponent aspectComponent = player.getCapability(AspectComponentProvider.ASPECT).orElse(null);
+                AspectComponent aspectComponent = player.getData(PlayerDataAttachments.ASPECT.get());
                 if (aspectComponent != null && aspectComponent.getAspectRank() != null) {
                     SoulRank rank = aspectComponent.getAspectRank().getSoulRank();
                     amplifier = rank.ordinal() + 1; // Sleeper = 0 -> amp 1, Awakened = 1 -> amp 2, Master = 2 -> amp 3, etc.
                 }
             }
 
-            user.addEffect(new MobEffectInstance(ModEffects.PHANTOM_FORM.get(), 3600 * Math.max(amplifier, 1))); // 3 minutes * amplifier
+            user.addEffect(new MobEffectInstance(ModEffects.PHANTOM_FORM, 3600 * Math.max(amplifier, 1))); // 3 minutes * amplifier
 
             if (user.level() instanceof ServerLevel serverLevel) {
                 serverLevel.playSound(null, user.blockPosition(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1.0f, 0.8f);

@@ -1,8 +1,8 @@
 package net.goatmorreti.aspect_cataclysm.enchantments.active;
 
 import com.github.L_Ender.cataclysm.util.CMDamageTypes;
-import net.goatmorreti.shadow_slave.enchantments.AbstractEnchantment;
-import net.goatmorreti.shadow_slave.helpers.MemoryHelper.MemoryType;
+import net.lostfromsleep.dots.enchantments.AbstractEnchantment;
+import net.lostfromsleep.dots.helpers.MemoryType;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;

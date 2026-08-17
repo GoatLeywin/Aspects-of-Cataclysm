@@ -1,8 +1,8 @@
 package net.goatmorreti.aspect_cataclysm.enchantments.on_attack;
 
 import com.github.L_Ender.cataclysm.init.ModEntities;
-import net.goatmorreti.shadow_slave.enchantments.AbstractEnchantment;
-import net.goatmorreti.shadow_slave.helpers.MemoryHelper.MemoryType;
+import net.lostfromsleep.dots.enchantments.AbstractEnchantment;
+import net.lostfromsleep.dots.helpers.MemoryType;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;

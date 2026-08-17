@@ -1,15 +1,13 @@
 package net.goatmorreti.aspect_cataclysm.attributes;
 
-import net.goatmorreti.shadow_slave.attributes.AbstractAttribute;
-import net.goatmorreti.shadow_slave.helpers.BonusHelper;
-import net.goatmorreti.shadow_slave.registry.BonusRegistry;
+import net.lostfromsleep.dots.attributes.AbstractAttribute;
+import net.lostfromsleep.dots.helpers.BonusHelper;
+import net.lostfromsleep.dots.registry.BonusRegistry;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-
-import java.nio.charset.StandardCharsets;
-import java.util.UUID;
 
 /**
  * General attribute themed after Ignis, "the most difficult of all bosses added by Cataclysm" -
@@ -22,8 +20,8 @@ public class IgnisEmberAttribute extends AbstractAttribute {
     private static final String NAME = "Ignis' Ember";
     private static final String DESCRIPTION = "Carrying a coal of the most difficult fire in the world - it stops burning you and starts burning for you.";
 
-    private static final UUID ATTACK_MOD_UUID =
-            UUID.nameUUIDFromBytes("aspect_cataclysm:ignis_ember/attack".getBytes(StandardCharsets.UTF_8));
+    private static final ResourceLocation ATTACK_MOD_UUID =
+            ResourceLocation.fromNamespaceAndPath("aspect_cataclysm", "ignis_ember/attack");
 
     @Override
     public String getId() {
@@ -53,7 +51,7 @@ public class IgnisEmberAttribute extends AbstractAttribute {
         AttributeModifier existing = attack.getModifier(ATTACK_MOD_UUID);
 
         if (shouldHaveModifier && existing == null) {
-            attack.addTransientModifier(new AttributeModifier(ATTACK_MOD_UUID, "Ignis' Ember Attack", 2.0, AttributeModifier.Operation.ADDITION));
+            attack.addTransientModifier(new AttributeModifier(ATTACK_MOD_UUID, 2.0, AttributeModifier.Operation.ADD_VALUE));
         } else if (!shouldHaveModifier && existing != null) {
             attack.removeModifier(ATTACK_MOD_UUID);
         }

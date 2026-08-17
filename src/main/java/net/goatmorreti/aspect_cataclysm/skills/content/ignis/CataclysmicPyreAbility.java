@@ -2,10 +2,10 @@ package net.goatmorreti.aspect_cataclysm.skills.content.ignis;
 
 import com.github.L_Ender.cataclysm.util.CMDamageTypes;
 import net.goatmorreti.aspect_cataclysm.AspectCataclysm;
-import net.goatmorreti.shadow_slave.skills.SkillBehavior;
-import net.goatmorreti.shadow_slave.skills.SkillMode;
-import net.goatmorreti.shadow_slave.skills.SkillNode;
-import net.goatmorreti.shadow_slave.skills.SkillNodeType;
+import net.lostfromsleep.dots.skills.SkillBehavior;
+import net.lostfromsleep.dots.skills.SkillMode;
+import net.lostfromsleep.dots.skills.SkillNode;
+import net.lostfromsleep.dots.skills.SkillNodeType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -40,7 +40,7 @@ public final class CataclysmicPyreAbility {
     }
 
     private static ResourceLocation icon(String name) {
-        return new ResourceLocation(AspectCataclysm.MODID, "textures/gui/skills/" + name + ".png");
+        return ResourceLocation.fromNamespaceAndPath(AspectCataclysm.MODID, "textures/gui/skills/" + name + ".png");
     }
 
     private static final class CataclysmicPyreBehavior implements SkillBehavior {
@@ -53,10 +53,10 @@ public final class CataclysmicPyreAbility {
 
             for (LivingEntity target : serverLevel.getEntitiesOfClass(LivingEntity.class, range, e -> e != user && e.isAlive())) {
                 target.hurt(fire, DAMAGE);
-                target.setSecondsOnFire(FIRE_SECONDS);
+                target.igniteForSeconds(FIRE_SECONDS);
             }
 
-            serverLevel.playSound(null, user.blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 1.5f, 0.8f);
+            serverLevel.playSound(null, user.blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 1.5f, 0.8f);
             serverLevel.sendParticles(ParticleTypes.EXPLOSION_EMITTER, user.getX(), user.getY(), user.getZ(), 1, 0.0, 0.0, 0.0, 0.0);
             serverLevel.sendParticles(ParticleTypes.LAVA, user.getX(), user.getY() + 0.2, user.getZ(), 100, RADIUS / 2, 0.1, RADIUS / 2, 0.02);
         }

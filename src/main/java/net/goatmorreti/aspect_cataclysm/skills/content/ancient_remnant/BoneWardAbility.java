@@ -1,13 +1,13 @@
 package net.goatmorreti.aspect_cataclysm.skills.content.ancient_remnant;
 
 import net.goatmorreti.aspect_cataclysm.AspectCataclysm;
-import net.goatmorreti.shadow_slave.helpers.BonusHelper;
-import net.goatmorreti.shadow_slave.helpers.TaskSchedulerHelper;
-import net.goatmorreti.shadow_slave.registry.BonusRegistry;
-import net.goatmorreti.shadow_slave.skills.SkillBehavior;
-import net.goatmorreti.shadow_slave.skills.SkillMode;
-import net.goatmorreti.shadow_slave.skills.SkillNode;
-import net.goatmorreti.shadow_slave.skills.SkillNodeType;
+import net.lostfromsleep.dots.helpers.BonusHelper;
+import net.lostfromsleep.dots.helpers.TaskSchedulerHelper;
+import net.lostfromsleep.dots.registry.BonusRegistry;
+import net.lostfromsleep.dots.skills.SkillBehavior;
+import net.lostfromsleep.dots.skills.SkillMode;
+import net.lostfromsleep.dots.skills.SkillNode;
+import net.lostfromsleep.dots.skills.SkillNodeType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -40,7 +40,7 @@ public final class BoneWardAbility {
     }
 
     private static ResourceLocation icon(String name) {
-        return new ResourceLocation(AspectCataclysm.MODID, "textures/gui/skills/" + name + ".png");
+        return ResourceLocation.fromNamespaceAndPath(AspectCataclysm.MODID, "textures/gui/skills/" + name + ".png");
     }
 
     private static final class BoneWardBehavior implements SkillBehavior {
@@ -53,7 +53,7 @@ public final class BoneWardAbility {
             serverLevel.sendParticles(ParticleTypes.SOUL, user.getX(), user.getY() + 1, user.getZ(), 20, 0.4, 0.6, 0.4, 0.02);
 
             List<MobEffectInstance> harmful = user.getActiveEffects().stream()
-                    .filter(effect -> !effect.getEffect().isBeneficial())
+                    .filter(effect -> !effect.getEffect().value().isBeneficial())
                     .toList();
             if (!harmful.isEmpty()) {
                 user.removeEffect(harmful.get(0).getEffect());

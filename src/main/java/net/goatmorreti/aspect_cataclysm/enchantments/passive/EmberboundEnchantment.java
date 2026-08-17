@@ -1,9 +1,9 @@
 package net.goatmorreti.aspect_cataclysm.enchantments.passive;
 
-import net.goatmorreti.shadow_slave.enchantments.AbstractEnchantment;
-import net.goatmorreti.shadow_slave.helpers.BonusHelper;
-import net.goatmorreti.shadow_slave.helpers.MemoryHelper.MemoryType;
-import net.goatmorreti.shadow_slave.registry.BonusRegistry;
+import net.lostfromsleep.dots.enchantments.AbstractEnchantment;
+import net.lostfromsleep.dots.helpers.BonusHelper;
+import net.lostfromsleep.dots.helpers.MemoryType;
+import net.lostfromsleep.dots.registry.BonusRegistry;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 

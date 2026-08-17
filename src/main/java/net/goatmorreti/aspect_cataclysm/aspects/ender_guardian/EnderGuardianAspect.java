@@ -1,12 +1,12 @@
 package net.goatmorreti.aspect_cataclysm.aspects.ender_guardian;
 
 import net.goatmorreti.aspect_cataclysm.AspectCataclysm;
-import net.goatmorreti.shadow_slave.api.ElementAPI;
-import net.goatmorreti.shadow_slave.aspects.AbstractAspectRank.SoulRank;
-import net.goatmorreti.shadow_slave.aspects.AspectRankTier;
-import net.goatmorreti.shadow_slave.aspects.Element;
-import net.goatmorreti.shadow_slave.aspects.ability.AspectAbilityKit;
-import net.goatmorreti.shadow_slave.handlers.AspectNameHandler;
+import net.lostfromsleep.dots.api.ElementAPI;
+import net.lostfromsleep.dots.aspects.AbstractAspectRank.SoulRank;
+import net.lostfromsleep.dots.aspects.AspectRankTier;
+import net.lostfromsleep.dots.aspects.Element;
+import net.lostfromsleep.dots.aspects.ability.AspectAbilityKit;
+import net.lostfromsleep.dots.handlers.AspectNameHandler;
 import net.minecraft.resources.ResourceLocation;
 
 import java.util.List;
@@ -15,7 +15,7 @@ import java.util.Map;
 public final class EnderGuardianAspect {
     public static final Element ELEMENT = ElementAPI.registerElement("void", "Void");
 
-    private static final ResourceLocation CATACLYSMIC_VEIL_ATTRIBUTE = new ResourceLocation(AspectCataclysm.MODID, "cataclysmic_veil");
+    private static final ResourceLocation CATACLYSMIC_VEIL_ATTRIBUTE = ResourceLocation.fromNamespaceAndPath(AspectCataclysm.MODID, "cataclysmic_veil");
 
     private EnderGuardianAspect() {
     }

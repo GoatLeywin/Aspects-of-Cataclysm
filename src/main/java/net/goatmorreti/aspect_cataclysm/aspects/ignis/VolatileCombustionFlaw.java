@@ -1,8 +1,8 @@
 package net.goatmorreti.aspect_cataclysm.aspects.ignis;
 
 import net.goatmorreti.aspect_cataclysm.registry.AspectCataclysmRegistry;
-import net.goatmorreti.shadow_slave.aspects.flaw.FlawDefinition;
-import net.goatmorreti.shadow_slave.helpers.BonusHelper;
+import net.lostfromsleep.dots.aspects.flaw.FlawDefinition;
+import net.lostfromsleep.dots.helpers.BonusHelper;
 import net.minecraft.world.entity.player.Player;
 
 import java.util.Random;
@@ -33,7 +33,7 @@ public class VolatileCombustionFlaw extends FlawDefinition {
 
         boolean justHit = player.hurtTime == player.hurtDuration && player.hurtTime > 0;
         if (justHit && random.nextFloat() < SELF_IGNITE_CHANCE) {
-            player.setSecondsOnFire(SELF_IGNITE_SECONDS);
+            player.igniteForSeconds(SELF_IGNITE_SECONDS);
         }
     }
 }

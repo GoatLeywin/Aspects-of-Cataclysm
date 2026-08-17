@@ -1,8 +1,8 @@
 package net.goatmorreti.aspect_cataclysm.aspects.ancient_remnant;
 
 import net.goatmorreti.aspect_cataclysm.registry.AspectCataclysmRegistry;
-import net.goatmorreti.shadow_slave.aspects.flaw.FlawDefinition;
-import net.goatmorreti.shadow_slave.helpers.BonusHelper;
+import net.lostfromsleep.dots.aspects.flaw.FlawDefinition;
+import net.lostfromsleep.dots.helpers.BonusHelper;
 import net.minecraft.world.entity.player.Player;
 
 public class HollowMarrowFlaw extends FlawDefinition {

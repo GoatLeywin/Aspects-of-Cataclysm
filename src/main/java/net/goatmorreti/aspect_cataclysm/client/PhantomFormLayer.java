@@ -8,6 +8,7 @@ import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.util.FastColor;
 
 public class PhantomFormLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
 
@@ -17,12 +18,12 @@ public class PhantomFormLayer extends RenderLayer<AbstractClientPlayer, PlayerMo
 
     @Override
     public void render(PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, AbstractClientPlayer player, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
-        if (player.hasEffect(ModEffects.PHANTOM_FORM.get())) {
+        if (player.hasEffect(ModEffects.PHANTOM_FORM)) {
             VertexConsumer vertexConsumer = bufferSource.getBuffer(CustomRenderLayers.PHANTOM_FORM);
             int fullBright = 0xF000F0;
 
             this.getParentModel().renderToBuffer(poseStack, vertexConsumer, fullBright, LivingEntityRenderer.getOverlayCoords(player, 0.0F),
-                    0.3f, 1.0f, 0.8f, 0.3f);
+                    FastColor.ARGB32.colorFromFloat(0.3f, 0.3f, 1.0f, 0.8f));
         }
     }
 }

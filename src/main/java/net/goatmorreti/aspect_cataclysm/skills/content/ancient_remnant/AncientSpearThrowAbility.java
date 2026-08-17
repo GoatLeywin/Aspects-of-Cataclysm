@@ -2,10 +2,10 @@ package net.goatmorreti.aspect_cataclysm.skills.content.ancient_remnant;
 
 import com.github.L_Ender.cataclysm.util.CMDamageTypes;
 import net.goatmorreti.aspect_cataclysm.AspectCataclysm;
-import net.goatmorreti.shadow_slave.skills.SkillBehavior;
-import net.goatmorreti.shadow_slave.skills.SkillMode;
-import net.goatmorreti.shadow_slave.skills.SkillNode;
-import net.goatmorreti.shadow_slave.skills.SkillNodeType;
+import net.lostfromsleep.dots.skills.SkillBehavior;
+import net.lostfromsleep.dots.skills.SkillMode;
+import net.lostfromsleep.dots.skills.SkillNode;
+import net.lostfromsleep.dots.skills.SkillNodeType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -42,7 +42,7 @@ public final class AncientSpearThrowAbility {
     }
 
     private static ResourceLocation icon(String name) {
-        return new ResourceLocation(AspectCataclysm.MODID, "textures/gui/skills/" + name + ".png");
+        return ResourceLocation.fromNamespaceAndPath(AspectCataclysm.MODID, "textures/gui/skills/" + name + ".png");
     }
 
     private static final class AncientSpearThrowBehavior implements SkillBehavior {
@@ -57,7 +57,7 @@ public final class AncientSpearThrowAbility {
             target.hurt(penetrate, DAMAGE);
             target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 1));
 
-            serverLevel.playSound(null, user.blockPosition(), SoundEvents.TRIDENT_THROW, SoundSource.PLAYERS, 1.0f, 0.8f);
+            serverLevel.playSound(null, user.blockPosition(), SoundEvents.TRIDENT_THROW.value(), SoundSource.PLAYERS, 1.0f, 0.8f);
             serverLevel.sendParticles(ParticleTypes.CRIT, target.getX(), target.getY(1.0), target.getZ(), 15, 0.3, 0.3, 0.3, 0.1);
         }
 

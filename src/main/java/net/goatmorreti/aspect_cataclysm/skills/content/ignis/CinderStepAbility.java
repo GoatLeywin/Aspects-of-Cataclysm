@@ -1,10 +1,10 @@
 package net.goatmorreti.aspect_cataclysm.skills.content.ignis;
 
 import net.goatmorreti.aspect_cataclysm.AspectCataclysm;
-import net.goatmorreti.shadow_slave.skills.SkillBehavior;
-import net.goatmorreti.shadow_slave.skills.SkillMode;
-import net.goatmorreti.shadow_slave.skills.SkillNode;
-import net.goatmorreti.shadow_slave.skills.SkillNodeType;
+import net.lostfromsleep.dots.skills.SkillBehavior;
+import net.lostfromsleep.dots.skills.SkillMode;
+import net.lostfromsleep.dots.skills.SkillNode;
+import net.lostfromsleep.dots.skills.SkillNodeType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -36,7 +36,7 @@ public final class CinderStepAbility {
     }
 
     private static ResourceLocation icon(String name) {
-        return new ResourceLocation(AspectCataclysm.MODID, "textures/gui/skills/" + name + ".png");
+        return ResourceLocation.fromNamespaceAndPath(AspectCataclysm.MODID, "textures/gui/skills/" + name + ".png");
     }
 
     private static final class CinderStepBehavior implements SkillBehavior {
@@ -49,7 +49,7 @@ public final class CinderStepAbility {
 
             for (LivingEntity target : serverLevel.getEntitiesOfClass(LivingEntity.class, user.getBoundingBox().expandTowards(destination.subtract(start)).inflate(1.0),
                     e -> e != user && e.isAlive())) {
-                target.setSecondsOnFire(3);
+                target.igniteForSeconds(3);
             }
 
             user.teleportTo(destination.x, destination.y, destination.z);

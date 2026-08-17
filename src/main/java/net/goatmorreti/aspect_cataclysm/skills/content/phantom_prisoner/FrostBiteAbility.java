@@ -1,11 +1,11 @@
 package net.goatmorreti.aspect_cataclysm.skills.content.phantom_prisoner;
 
 import net.goatmorreti.aspect_cataclysm.AspectCataclysm;
-import net.goatmorreti.shadow_slave.helpers.TaskSchedulerHelper;
-import net.goatmorreti.shadow_slave.skills.SkillBehavior;
-import net.goatmorreti.shadow_slave.skills.SkillMode;
-import net.goatmorreti.shadow_slave.skills.SkillNode;
-import net.goatmorreti.shadow_slave.skills.SkillNodeType;
+import net.lostfromsleep.dots.helpers.TaskSchedulerHelper;
+import net.lostfromsleep.dots.skills.SkillBehavior;
+import net.lostfromsleep.dots.skills.SkillMode;
+import net.lostfromsleep.dots.skills.SkillNode;
+import net.lostfromsleep.dots.skills.SkillNodeType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -16,16 +16,14 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 
-import java.nio.charset.StandardCharsets;
-import java.util.UUID;
 import java.util.function.Consumer;
 
 /** A short frost-hardened edge to your strikes. */
 public final class FrostBiteAbility {
 
     private static final int DURATION_TICKS = 200;
-    private static final UUID ATTACK_MOD_UUID =
-            UUID.nameUUIDFromBytes("aspect_cataclysm:frost_bite/attack".getBytes(StandardCharsets.UTF_8));
+    private static final ResourceLocation ATTACK_MOD_UUID =
+            ResourceLocation.fromNamespaceAndPath("aspect_cataclysm", "frost_bite/attack");
 
     private FrostBiteAbility() {
     }
@@ -43,7 +41,7 @@ public final class FrostBiteAbility {
     }
 
     private static ResourceLocation icon(String name) {
-        return new ResourceLocation(AspectCataclysm.MODID, "textures/gui/skills/" + name + ".png");
+        return ResourceLocation.fromNamespaceAndPath(AspectCataclysm.MODID, "textures/gui/skills/" + name + ".png");
     }
 
     private static final class FrostBiteBehavior implements SkillBehavior {
@@ -53,7 +51,7 @@ public final class FrostBiteAbility {
 
             AttributeInstance attack = user.getAttribute(Attributes.ATTACK_DAMAGE);
             if (attack != null && attack.getModifier(ATTACK_MOD_UUID) == null) {
-                attack.addTransientModifier(new AttributeModifier(ATTACK_MOD_UUID, "Frost Bite Attack", 2.0, AttributeModifier.Operation.ADDITION));
+                attack.addTransientModifier(new AttributeModifier(ATTACK_MOD_UUID, 2.0, AttributeModifier.Operation.ADD_VALUE));
             }
 
             serverLevel.playSound(null, user.blockPosition(), SoundEvents.POWDER_SNOW_BREAK, SoundSource.PLAYERS, 1.0f, 1.2f);

@@ -1,6 +1,6 @@
 package net.goatmorreti.aspect_cataclysm.skills.content.netherite_monstrosity;
 
-import net.goatmorreti.shadow_slave.skills.SkillNode;
+import net.lostfromsleep.dots.skills.SkillNode;
 
 import java.util.function.Consumer;
 

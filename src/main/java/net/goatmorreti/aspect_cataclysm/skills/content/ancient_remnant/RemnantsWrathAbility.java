@@ -2,10 +2,10 @@ package net.goatmorreti.aspect_cataclysm.skills.content.ancient_remnant;
 
 import com.github.L_Ender.cataclysm.util.CMDamageTypes;
 import net.goatmorreti.aspect_cataclysm.AspectCataclysm;
-import net.goatmorreti.shadow_slave.skills.SkillBehavior;
-import net.goatmorreti.shadow_slave.skills.SkillMode;
-import net.goatmorreti.shadow_slave.skills.SkillNode;
-import net.goatmorreti.shadow_slave.skills.SkillNodeType;
+import net.lostfromsleep.dots.skills.SkillBehavior;
+import net.lostfromsleep.dots.skills.SkillMode;
+import net.lostfromsleep.dots.skills.SkillNode;
+import net.lostfromsleep.dots.skills.SkillNodeType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -39,7 +39,7 @@ public final class RemnantsWrathAbility {
     }
 
     private static ResourceLocation icon(String name) {
-        return new ResourceLocation(AspectCataclysm.MODID, "textures/gui/skills/" + name + ".png");
+        return ResourceLocation.fromNamespaceAndPath(AspectCataclysm.MODID, "textures/gui/skills/" + name + ".png");
     }
 
     private static final class RemnantsWrathBehavior implements SkillBehavior {
@@ -54,7 +54,7 @@ public final class RemnantsWrathAbility {
                 target.hurt(penetrate, DAMAGE);
             }
 
-            serverLevel.playSound(null, user.blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 1.3f, 0.7f);
+            serverLevel.playSound(null, user.blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 1.3f, 0.7f);
             serverLevel.sendParticles(ParticleTypes.SCULK_SOUL, user.getX(), user.getY() + 1, user.getZ(), 60, RADIUS / 2, 0.6, RADIUS / 2, 0.08);
             serverLevel.sendParticles(ParticleTypes.LARGE_SMOKE, user.getX(), user.getY() + 0.2, user.getZ(), 30, RADIUS / 2, 0.1, RADIUS / 2, 0.02);
         }

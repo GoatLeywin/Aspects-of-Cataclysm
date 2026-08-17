@@ -10,6 +10,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.util.FastColor;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 
@@ -23,7 +24,7 @@ public class SoulInfusedLayer<T extends LivingEntity, M extends EntityModel<T>> 
     public void render(PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, T entity, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
         if (!(entity instanceof Player player)) return;
 
-        if (player.hasEffect(ModEffects.SOUL_INFUSED.get())) {
+        if (player.hasEffect(ModEffects.SOUL_INFUSED)) {
             VertexConsumer glintBuffer = bufferSource.getBuffer(RenderType.lightning());
 
             if (this.getParentModel() instanceof PlayerModel<?> playerModel) {
@@ -32,8 +33,9 @@ public class SoulInfusedLayer<T extends LivingEntity, M extends EntityModel<T>> 
                 float green = 0.5f;
                 float blue = 1.0f;
                 float alpha = 0.65f;
-                playerModel.leftArm.render(poseStack, glintBuffer, packedLight, OverlayTexture.NO_OVERLAY, red, green, blue, alpha);
-                playerModel.rightArm.render(poseStack, glintBuffer, packedLight, OverlayTexture.NO_OVERLAY, red, green, blue, alpha);
+                int glintColor = FastColor.ARGB32.colorFromFloat(alpha, red, green, blue);
+                playerModel.leftArm.render(poseStack, glintBuffer, packedLight, OverlayTexture.NO_OVERLAY, glintColor);
+                playerModel.rightArm.render(poseStack, glintBuffer, packedLight, OverlayTexture.NO_OVERLAY, glintColor);
             }
 
         }

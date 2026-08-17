@@ -1,8 +1,8 @@
 package net.goatmorreti.aspect_cataclysm.attributes;
 
-import net.goatmorreti.shadow_slave.attributes.AbstractAttribute;
-import net.goatmorreti.shadow_slave.helpers.BonusHelper;
-import net.goatmorreti.shadow_slave.registry.BonusRegistry;
+import net.lostfromsleep.dots.attributes.AbstractAttribute;
+import net.lostfromsleep.dots.helpers.BonusHelper;
+import net.lostfromsleep.dots.registry.BonusRegistry;
 import net.minecraft.world.entity.LivingEntity;
 
 /**

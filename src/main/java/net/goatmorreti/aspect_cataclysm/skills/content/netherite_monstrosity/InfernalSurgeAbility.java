@@ -1,13 +1,13 @@
 package net.goatmorreti.aspect_cataclysm.skills.content.netherite_monstrosity;
 
 import net.goatmorreti.aspect_cataclysm.AspectCataclysm;
-import net.goatmorreti.shadow_slave.helpers.BonusHelper;
-import net.goatmorreti.shadow_slave.helpers.TaskSchedulerHelper;
-import net.goatmorreti.shadow_slave.registry.BonusRegistry;
-import net.goatmorreti.shadow_slave.skills.SkillBehavior;
-import net.goatmorreti.shadow_slave.skills.SkillMode;
-import net.goatmorreti.shadow_slave.skills.SkillNode;
-import net.goatmorreti.shadow_slave.skills.SkillNodeType;
+import net.lostfromsleep.dots.helpers.BonusHelper;
+import net.lostfromsleep.dots.helpers.TaskSchedulerHelper;
+import net.lostfromsleep.dots.registry.BonusRegistry;
+import net.lostfromsleep.dots.skills.SkillBehavior;
+import net.lostfromsleep.dots.skills.SkillMode;
+import net.lostfromsleep.dots.skills.SkillNode;
+import net.lostfromsleep.dots.skills.SkillNodeType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -18,16 +18,14 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 
-import java.nio.charset.StandardCharsets;
-import java.util.UUID;
 import java.util.function.Consumer;
 
 /** A short burst matching a Lava Power Cell overloading - bonus attack damage and fire resistance. */
 public final class InfernalSurgeAbility {
 
     private static final int DURATION_TICKS = 200;
-    private static final UUID ATTACK_MOD_UUID =
-            UUID.nameUUIDFromBytes("aspect_cataclysm:infernal_surge/attack".getBytes(StandardCharsets.UTF_8));
+    private static final ResourceLocation ATTACK_MOD_UUID =
+            ResourceLocation.fromNamespaceAndPath("aspect_cataclysm", "infernal_surge/attack");
 
     private InfernalSurgeAbility() {
     }
@@ -45,7 +43,7 @@ public final class InfernalSurgeAbility {
     }
 
     private static ResourceLocation icon(String name) {
-        return new ResourceLocation(AspectCataclysm.MODID, "textures/gui/skills/" + name + ".png");
+        return ResourceLocation.fromNamespaceAndPath(AspectCataclysm.MODID, "textures/gui/skills/" + name + ".png");
     }
 
     private static final class InfernalSurgeBehavior implements SkillBehavior {
@@ -55,7 +53,7 @@ public final class InfernalSurgeAbility {
 
             AttributeInstance attack = user.getAttribute(Attributes.ATTACK_DAMAGE);
             if (attack != null && attack.getModifier(ATTACK_MOD_UUID) == null) {
-                attack.addTransientModifier(new AttributeModifier(ATTACK_MOD_UUID, "Infernal Surge Attack", 3.0, AttributeModifier.Operation.ADDITION));
+                attack.addTransientModifier(new AttributeModifier(ATTACK_MOD_UUID, 3.0, AttributeModifier.Operation.ADD_VALUE));
             }
 
             BonusHelper.addResistance(user, BonusRegistry.FIRE_RESISTANCE, 1.0F);

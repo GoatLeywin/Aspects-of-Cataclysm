@@ -2,7 +2,7 @@ package net.goatmorreti.aspect_cataclysm.transformation;
 
 import com.github.L_Ender.cataclysm.entity.InternalAnimationMonster.IABossMonsters.Maledictus.Maledictus_Entity;
 import com.github.L_Ender.cataclysm.init.ModEntities;
-import net.goatmorreti.shadow_slave.api.TransformationAPI;
+import net.lostfromsleep.dots.api.TransformationAPI;
 
 /**
  * Client-side wiring for MaledictusHalberdSmashAbility's animation ids: relays them onto the

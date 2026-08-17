@@ -1,68 +1,42 @@
-buildscript {
-    repositories {
-        maven { url "https://files.minecraftforge.net/maven" }
-        jcenter()
-        mavenCentral()
-        maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
-    }
-    dependencies {
-        classpath 'org.spongepowered:mixingradle:0.7-SNAPSHOT'
-    }
-}
-
 plugins {
+    id 'java-library'
     id 'eclipse'
     id 'idea'
-    id 'net.minecraftforge.gradle' version '[6.0.16,6.2)'
-    id 'org.spongepowered.mixin' version '[0.7,0.8)'
+    id 'net.neoforged.gradle.userdev' version '7.0.170'
 }
 
-group = mod_group_id
+tasks.named('wrapper', Wrapper).configure {
+    distributionType = Wrapper.DistributionType.BIN
+}
+
 version = mod_version
+group = mod_group_id
 
 base {
     archivesName = mod_id
 }
 
-java {
-    toolchain.languageVersion = JavaLanguageVersion.of(17)
-}
+// Mojang ships Java 21 to end users starting in 1.20.5, so mods should target Java 21.
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
-minecraft {
-    mappings channel: mapping_channel, version: mapping_version
+runs {
+    configureEach {
+        systemProperty 'forge.logging.markers', 'REGISTRIES'
+        systemProperty 'forge.logging.console.level', 'debug'
+        modSource project.sourceSets.main
+    }
 
-    copyIdeResources = true
+    client {
+        systemProperty 'forge.enabledGameTestNamespaces', project.mod_id
+    }
 
-    runs {
-        configureEach {
-            workingDirectory project.file('run')
-            property 'forge.logging.markers', 'REGISTRIES'
-            property 'forge.logging.console.level', 'debug'
+    server {
+        systemProperty 'forge.enabledGameTestNamespaces', project.mod_id
+        argument '--nogui'
+    }
 
-            mods {
-                "${mod_id}" {
-                    source sourceSets.main
-                }
-            }
-        }
-
-        client {
-            property 'forge.enabledGameTestNamespaces', mod_id
-        }
-
-        server {
-            property 'forge.enabledGameTestNamespaces', mod_id
-            args '--nogui'
-        }
-
-        gameTestServer {
-            property 'forge.enabledGameTestNamespaces', mod_id
-        }
-
-        data {
-            workingDirectory project.file('run-data')
-            args '--mod', mod_id, '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/')
-        }
+    data {
+        arguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
     }
 }
 
@@ -78,47 +52,53 @@ repositories {
             includeGroup "curse.maven"
         }
     }
+    // Curios
+    maven { name = 'Illusive Soulworks'; url = 'https://maven.theillusivec4.top/' }
+    // GeckoLib
     maven {
-        name = "Illusive Soulworks maven"
-        url = "https://maven.theillusivec4.top/"
+        name = 'GeckoLib'
+        url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
+        content { includeGroup('software.bernie.geckolib') }
     }
     mavenCentral()
 }
 
 dependencies {
-    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
-    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
-    implementation fg.deobf("curse.maven:lendercataclysm-551586:6729683")
-    implementation fg.deobf("dots:dots:0.2.0-alpha")
+    implementation "net.neoforged:neoforge:${neo_version}"
 
-    runtimeOnly fg.deobf("curse.maven:geckolib-388172:6658942")
-    implementation fg.deobf("curse.maven:lionfish-api-1001614:5922047")
-    runtimeOnly fg.deobf("top.theillusivec4.curios:curios-forge:5.8.1+1.20.1")
-    runtimeOnly fg.deobf("curse.maven:jei-238222:6600311")
-    runtimeOnly fg.deobf("curse.maven:neat-238372:5838485")
+    // Dawn of the Spell (dots) - no maven repo publishes it; built locally and dropped here.
+    // Re-copy this jar from Shadow-Slave/build/libs/ whenever dots changes.
+    implementation files('lib/dots-0.2.2-neoforge-alpha.jar')
+
+    implementation "curse.maven:lendercataclysm-551586:8364209"
+    // Cataclysm's own boss entities implement Lionfish API's animation interfaces, so this addon's
+    // compile classpath needs it too whenever it references a Cataclysm entity type (e.g. Mob bounds).
+    implementation "curse.maven:lionfish-api-1001614:8345326"
+
+    implementation "top.theillusivec4.curios:curios-neoforge:${curios_version}"
+    implementation "software.bernie.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}"
+
+    runtimeOnly "curse.maven:jei-238222:8622758"
 }
 
-// Applying the Mixin plugin (without declaring a local "config" here) is what wires up the
-// mixin.env.remapRefMap / refMapRemappingFile run properties that let *dependency* mods' mixins
-// (e.g. Shadow-Slave's SensesMixin) resolve their refmap SRG targets against this project's own
-// Forge/mapping version at runtime. This mod has no mixins of its own, so no local config is
-// registered - doing so previously crashed boot (see git history) because Mixin tries to read that
-// resource from the exploded sourceSet before it's visible to the early bootstrap classloader.
-mixin {
-    add sourceSets.main, "${mod_id}.refmap.json"
-}
-
-tasks.named('processResources', ProcessResources).configure {
-    var replaceProperties = [minecraft_version   : minecraft_version, minecraft_version_range: minecraft_version_range,
-                             forge_version       : forge_version, forge_version_range: forge_version_range,
-                             loader_version_range: loader_version_range,
-                             mod_id              : mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version,
-                             mod_authors         : mod_authors, mod_description: mod_description,]
-
+tasks.withType(ProcessResources).configureEach {
+    var replaceProperties = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            neo_version            : neo_version,
+            neo_version_range      : neo_version_range,
+            loader_version_range   : loader_version_range,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+            mod_authors            : mod_authors,
+            mod_description        : mod_description
+    ]
     inputs.properties replaceProperties
 
-    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
-        expand replaceProperties + [project: project]
+    filesMatching(['META-INF/neoforge.mods.toml', 'pack.mcmeta']) {
+        expand replaceProperties
     }
 }
 
@@ -132,10 +112,15 @@ tasks.named('jar', Jar).configure {
                     "Implementation-Vendor"   : mod_authors,
                     "Implementation-Timestamp": new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")])
     }
-
-    finalizedBy 'reobfJar'
 }
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
+}
+
+idea {
+    module {
+        downloadSources = true
+        downloadJavadoc = true
+    }
 }

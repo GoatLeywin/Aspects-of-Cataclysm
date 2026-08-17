@@ -1,11 +1,11 @@
 package net.goatmorreti.aspect_cataclysm.skills.content.phantom_prisoner;
 
 import com.github.L_Ender.cataclysm.entity.projectile.Phantom_Arrow_Entity;
-import net.goatmorreti.shadow_slave.aspects.AbstractAspectRank.SoulRank;
-import net.goatmorreti.shadow_slave.capabilities.components.AspectComponent;
-import net.goatmorreti.shadow_slave.capabilities.providers.AspectComponentProvider;
-import net.goatmorreti.shadow_slave.skills.SkillBehavior;
-import net.goatmorreti.shadow_slave.skills.SkillMode;
+import net.lostfromsleep.dots.aspects.AbstractAspectRank.SoulRank;
+import net.lostfromsleep.dots.playerdata.AspectComponent;
+import net.lostfromsleep.dots.playerdata.PlayerDataAttachments;
+import net.lostfromsleep.dots.skills.SkillBehavior;
+import net.lostfromsleep.dots.skills.SkillMode;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -39,8 +39,8 @@ public final class PhantomBarrageTechnique {
         public void activate(LivingEntity user) {
             if (!(user instanceof Player player)) return;
 
-            AspectComponent aspectComponent = player.getCapability(AspectComponentProvider.ASPECT).orElse(null);
-            if (aspectComponent == null || aspectComponent.getAspectRank() == null) return;
+            AspectComponent aspectComponent = player.getData(PlayerDataAttachments.ASPECT.get());
+            if (aspectComponent.getAspectRank() == null) return;
 
             SoulRank rank = aspectComponent.getAspectRank().getSoulRank();
 
